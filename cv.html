@@ -3,22 +3,31 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>CV - Paweł Gajger</title>
+    <title>CV — Paweł Gajger | Senior QA Engineer · AdTech & Streaming</title>
+    <meta name="description" content="CV Paweł Gajger — Senior QA Engineer z 12-letnim doświadczeniem w AdTech, DAI i platformach streamingowych Player.pl i MAX.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --bg: #0f172a;
             --card: #1e293b;
             --accent: #38bdf8;
+            --accent-secondary: #818cf8;
             --text: #f1f5f9;
             --muted: #94a3b8;
             --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+            --sans: 'Segoe UI', sans-serif;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: var(--sans);
         }
 
         body {
@@ -35,22 +44,42 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 215px 1fr;
-            gap: 25px;
+            gap: 22px;
             overflow: hidden;
+            position: relative;
         }
 
-        /* Sidebar */
+        /* Print button - widoczny tylko na ekranie */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 18px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
+            z-index: 100;
+        }
+        .print-btn:hover { transform: translateY(-2px); }
+
+        /* SIDEBAR */
         .sidebar {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             border-right: 1px solid var(--card);
-            padding-right: 15px;
+            padding-right: 14px;
         }
 
         .photo-container {
-            width: 130px;
-            height: 130px;
+            width: 120px;
+            height: 120px;
             margin: 0 auto;
             position: relative;
         }
@@ -64,92 +93,177 @@
         }
 
         h1 {
-            font-size: 22px;
+            font-size: 21px;
             text-align: center;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin-top: 4px;
         }
 
         .tagline {
-            font-size: 11px;
+            font-family: var(--mono);
+            font-size: 10px;
             text-align: center;
             color: var(--accent);
-            font-weight: bold;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+
+        .availability {
+            font-family: var(--mono);
+            font-size: 9px;
+            text-align: center;
+            color: #4ade80;
+            margin-top: 2px;
+            letter-spacing: 0.05em;
         }
 
         h3 {
-            font-size: 12px;
+            font-family: var(--mono);
+            font-size: 10px;
             text-transform: uppercase;
             color: var(--accent);
             border-bottom: 1px solid var(--card);
-            padding-bottom: 2px;
-            margin-top: 8px;
+            padding-bottom: 3px;
+            margin-top: 4px;
+            letter-spacing: 0.08em;
         }
 
         .list {
             list-style: none;
-            font-size: 11px;
+            font-size: 10.5px;
             margin-top: 4px;
         }
 
         .list li {
             margin-bottom: 3px;
             color: var(--muted);
+            line-height: 1.4;
         }
 
-        .list li strong {
-            color: var(--text);
+        .list li strong { color: var(--text); }
+
+        .list.contact li {
+            display: flex;
+            gap: 6px;
+            align-items: baseline;
         }
 
-        /* Main Content */
+        .list.contact .label {
+            font-family: var(--mono);
+            font-size: 8.5px;
+            color: var(--accent);
+            min-width: 28px;
+            letter-spacing: 0.05em;
+        }
+
+        /* MAIN */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
         h2 {
-            font-size: 14px;
+            font-family: var(--mono);
+            font-size: 12px;
             color: var(--accent);
             text-transform: uppercase;
             border-bottom: 1px solid var(--card);
             padding-bottom: 3px;
-            margin: 12px 0 6px 0;
+            margin: 10px 0 6px 0;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
         }
 
-        h2:first-of-type {
-            margin-top: 0;
+        h2:first-of-type { margin-top: 0; }
+
+        h2 .section-num {
+            font-size: 9px;
+            color: var(--muted);
+            font-weight: 400;
         }
 
         .summary {
-            font-size: 11.5px;
-            color: var(--muted);
+            font-size: 11px;
+            color: var(--text);
             text-align: justify;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
+            line-height: 1.45;
         }
 
+        .summary strong { color: var(--accent); }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 6px 0 4px 0;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 4px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .stat-card .num {
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-card .label {
+            font-family: var(--mono);
+            font-size: 7.5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 3px;
+            line-height: 1.2;
+        }
+
+        /* Experience */
         .exp-item {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .exp-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
+            gap: 10px;
         }
 
         .exp-title {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: bold;
             color: #fff;
         }
 
         .exp-date {
-            font-size: 10.5px;
+            font-family: var(--mono);
+            font-size: 9.5px;
             color: var(--accent);
             font-weight: bold;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
         }
 
         .exp-company {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
             display: block;
             margin-bottom: 3px;
+            color: var(--muted);
         }
 
         .exp-bullet {
@@ -158,64 +272,94 @@
         }
 
         .exp-bullet li {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--muted);
             margin-bottom: 2px;
             position: relative;
+            line-height: 1.4;
         }
 
         .exp-bullet li::before {
-            content: '•';
+            content: '▹';
             position: absolute;
             left: -10px;
             color: var(--accent);
         }
 
+        .exp-bullet li strong { color: var(--text); }
+
+        /* Flagship marker */
+        .flagship {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 8px;
+            letter-spacing: 0.15em;
+            padding: 1px 6px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid var(--accent);
+            border-radius: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* Certificates */
         .cert-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: 5px;
         }
 
         .cert-item {
             background: var(--card);
-            padding: 6px;
-            border-radius: 4px;
-            font-size: 10.5px;
+            padding: 5px 7px;
+            border-radius: 3px;
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.4;
         }
 
         .cert-item strong {
             color: var(--accent);
             display: block;
+            font-family: var(--mono);
+            font-size: 9.5px;
+            letter-spacing: 0.03em;
+            margin-bottom: 2px;
         }
 
+        /* Education */
         .edu-item {
-            font-size: 11.5px;
+            font-size: 11px;
             color: var(--muted);
         }
 
-        .edu-item strong {
-            color: #fff;
+        .edu-item strong { color: #fff; }
+
+        .edu-item .edu-date {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            color: var(--accent);
+            margin-left: 6px;
         }
 
         .footer-rodo {
-            font-size: 8.5px;
+            font-size: 7.5px;
             color: var(--muted);
             margin-top: auto;
             padding-top: 6px;
             border-top: 1px solid var(--card);
+            font-style: italic;
         }
 
         @media print {
-            body {
-                background: none;
-            }
-
+            body { background: none; }
             .cv-page {
                 box-shadow: none;
                 margin: 0;
             }
-
+            .print-btn { display: none; }
             * {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
@@ -225,112 +369,183 @@
 </head>
 
 <body>
+    <button class="print-btn" onclick="window.print()">🖨 Drukuj / Zapisz PDF</button>
+
     <div class="cv-page">
         <aside class="sidebar">
-            <div class="photo-container"><img src="pawel.png" class="photo-img"></div>
+            <div class="photo-container"><img src="pawel.png" class="photo-img" alt="Paweł Gajger"></div>
             <div>
                 <h1>Paweł Gajger</h1>
-                <p class="tagline">Senior QA | AdTech Expert</p>
+                <p class="tagline">Senior QA · AdTech · DAI</p>
+                <p class="availability">● Otwarty na nowe role</p>
             </div>
 
-            <h3>Kontakt</h3>
-            <ul class="list">
-                <li>📞 501 169 449</li>
-                <li>✉️ pawelgajger@gmail.com</li>
-                <li>📍 Warszawa, PL</li>
-                <li>🔗 linkedin.com/in/paweł-gajger</li>
+            <h3>⟶ Kontakt</h3>
+            <ul class="list contact">
+                <li><span class="label">tel</span> 501 169 449</li>
+                <li><span class="label">mail</span> pawelgajger@gmail.com</li>
+                <li><span class="label">loc</span> Warszawa, PL</li>
+                <li><span class="label">in</span> linkedin.com/in/paweł-gajger</li>
+                <li><span class="label">web</span> pawelgajger.github.io</li>
             </ul>
 
-            <h3>Ekspertyza</h3>
+            <h3>⟶ Specjalizacja</h3>
             <ul class="list">
-                <li>📺 <strong>SmartTV:</strong> Tizen, WebOS, AndroidTV</li>
-                <li>📊 <strong>AdTech:</strong> DAI, SDK, VAST/VMAP</li>
-                <li>🛠️ <strong>Tools:</strong> Playwright, Postman, Charles</li>
-                <li>⚙️ <strong>Backend:</strong> SQL, Snowflake, Kibana</li>
-                <li>📱 <strong>Mobile:</strong> Android, iOS, PWA</li>
+                <li><strong>AdTech & DAI:</strong> SDK, VAST/VMAP, tracking</li>
+                <li><strong>Streaming:</strong> Player.pl, MAX, TVN24 GO</li>
+                <li><strong>SmartTV:</strong> Tizen, WebOS, AndroidTV, tvOS, FireTV</li>
+                <li><strong>Mobile:</strong> Android, iOS, PWA</li>
+                <li><strong>Integracje:</strong> WP, Play, Canal+, Orange</li>
             </ul>
 
-            <h3>AI Integration</h3>
+            <h3>⟶ Tech Stack</h3>
             <ul class="list">
-                <li>🤖 <strong>Google AI 3.0</strong></li>
-                <li>🦾 <strong>Narzędziownik AI</strong></li>
-                <li>☁️ <strong>Azure AI Fundamentals</strong></li>
+                <li><strong>Auto:</strong> Playwright, Selenium, Postman</li>
+                <li><strong>Debug:</strong> Charles, ProxyMan</li>
+                <li><strong>Data:</strong> SQL, Snowflake, Kibana</li>
+                <li><strong>Web:</strong> HTML, CSS, JS, podstawy Pythona</li>
             </ul>
 
-            <h3>Języki</h3>
+            <h3>⟶ AI & Automation</h3>
             <ul class="list">
-                <li>🇬🇧 Angielski: <strong>B2+ (Zaawansowany)</strong></li>
+                <li><strong>OpenAI API</strong> — integracje, prompty</li>
+                <li><strong>Make / n8n</strong> — workflow automation</li>
+                <li><strong>Next.js / Vercel</strong> — narzędzia wewn.</li>
+            </ul>
+
+            <h3>⟶ Języki</h3>
+            <ul class="list">
+                <li>🇵🇱 Polski — natywny</li>
+                <li>🇬🇧 Angielski — <strong>B2+ (zaawansowany)</strong></li>
             </ul>
         </aside>
 
         <main class="main-content">
             <section>
-                <h2>Podsumowanie Zawodowe</h2>
+                <h2><span class="section-num">01</span>Podsumowanie</h2>
                 <p class="summary">
-                    Analityk QA z <strong>10-letnim stażem</strong> w branży IT. Ekspert w zapewnianiu jakości systemów
-                    wideo oraz technologii <strong>AdTech & DAI</strong> w Warner Bros. Discovery. Specjalizuję się w
-                    certyfikacji aplikacji na platformy SmartTV i Mobile. Aktywnie wdrażam narzędzia <strong>Generative
-                        AI</strong> w celu optymalizacji procesów testowych i projektowania scenariuszy.
+                    Senior QA Engineer z ponad <strong>12-letnim doświadczeniem</strong> w testowaniu systemów IT,
+                    od 7 lat w TVN Warner Bros. Discovery. Specjalizuję się w <strong>AdTech</strong>
+                    i <strong>Dynamic Ad Insertion (DAI)</strong> oraz certyfikacji aplikacji
+                    SmartTV i Mobile dla platform Player.pl i MAX. Jako jedyny tester odpowiadałem
+                    za uruchomienie <strong>pierwszego kanału DAI w Polsce</strong> (TVN HD, październik 2022).
                 </p>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="num">12+</div>
+                        <div class="label">Lat<br>w QA</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num">7</div>
+                        <div class="label">Lat<br>w WBD</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num">~30</div>
+                        <div class="label">Kanałów DAI<br>uruchomionych</div>
+                    </div>
+                </div>
             </section>
 
             <section>
-                <h2>Doświadczenie Zawodowe</h2>
+                <h2><span class="section-num">02</span>Doświadczenie</h2>
+
                 <div class="exp-item">
                     <div class="exp-header">
-                        <span class="exp-title">Senior QA Analyst</span>
-                        <span class="exp-date">2019 - OBECNIE</span>
+                        <span class="exp-title">Senior QA Engineer<span class="flagship">★ AdTech & DAI</span></span>
+                        <span class="exp-date">03.2019 — OBECNIE</span>
                     </div>
-                    <span class="exp-company">TVN | Warner Bros. Discovery</span>
+                    <span class="exp-company">TVN | Warner Bros. Discovery · Warszawa</span>
                     <ul class="exp-bullet">
-                        <li>Zapewnianie jakości platform streamingowych <strong>Player.pl i MAX</strong>.</li>
-                        <li>Testy integracyjne <strong>AdTech SDK</strong> i implementacji technologii
-                            <strong>DAI</strong>.</li>
-                        <li>Certyfikacja aplikacji na urządzenia <strong>SmartTV</strong> (Tizen, WebOS, AndroidTV,
-                            AppleTV).</li>
-                        <li>Automatyzacja testów API (Postman/JS) oraz analiza logów w
-                            <strong>Snowflake/Kibana</strong>.</li>
+                        <li>
+                            <strong>Pierwszy kanał DAI w Polsce</strong> — jako jedyny tester odpowiadałem
+                            za certyfikację TVN HD (październik 2022). Grupa TVN była pierwszym podmiotem
+                            w PL wdrażającym DAI w telewizji linearnej.
+                        </li>
+                        <li>
+                            Skalowanie DAI w Player.pl: +6 kanałów własnych TVN, +2 kanały newsowe
+                            (TVN24, TVN24 BiS), ~20 kanałów FAST.
+                        </li>
+                        <li>
+                            Integracje DAI z operatorami zewnętrznymi: <strong>WP Pilot</strong> (live, luty 2025),
+                            w trakcie wdrożeń: <strong>Play (P4), Canal+, Orange</strong>.
+                        </li>
+                        <li>
+                            Pełne testy AdTech aplikacji <strong>MAX</strong> przed go-live w Polsce —
+                            walidacja przepływu reklam i kompatybilności SmartTV/Mobile.
+                        </li>
+                        <li>
+                            Testy debugujące i analiza logów w <strong>Snowflake, Kibana, ProxyMan</strong>;
+                            automatyzacja testów API w Postman/JS.
+                        </li>
+                        <li>
+                            Certyfikacja aplikacji na SmartTV (Tizen, WebOS, AndroidTV, tvOS, FireTV)
+                            oraz mobile (Android/iOS — real devices i SauceLabs).
+                        </li>
                     </ul>
                 </div>
 
                 <div class="exp-item">
                     <div class="exp-header">
-                        <span class="exp-title">QA Analyst</span>
-                        <span class="exp-date">2017 - 2019</span>
+                        <span class="exp-title">Software Tester</span>
+                        <span class="exp-date">11.2017 — 02.2019</span>
                     </div>
-                    <span class="exp-company">Polkomtel</span>
+                    <span class="exp-company">Polkomtel · Warszawa</span>
                     <ul class="exp-bullet">
-                        <li>Testowanie systemów CRM/CMS i sprzedażowych dla Plus i Cyfrowy Polsat.</li>
-                        <li>Walidacja systemu <strong>Wyrocznia 2.0</strong> we współpracy z Huawei.</li>
+                        <li>
+                            QA krytycznych systemów sprzedażowych i obsługi klienta dla Plus i Cyfrowy Polsat —
+                            integracje z systemami billingowymi i backendowymi.
+                        </li>
+                        <li>
+                            Testy E2E systemów <strong>CRM i CMS</strong> ze szczególnym uwzględnieniem logiki biznesowej.
+                        </li>
+                        <li>
+                            Wdrożenie systemu <strong>Wyrocznia 2.0</strong> we współpracy z Huawei.
+                        </li>
                     </ul>
                 </div>
 
                 <div class="exp-item">
                     <div class="exp-header">
-                        <span class="exp-title">Tester Akceptacyjny / Biznesowy</span>
-                        <span class="exp-date">2014 - 2017</span>
+                        <span class="exp-title">Customer Care Specialist / Biznes Tester</span>
+                        <span class="exp-date">06.2013 — 10.2017</span>
                     </div>
-                    <span class="exp-company">Cyfrowy Polsat</span>
+                    <span class="exp-company">Cyfrowy Polsat · Warszawa</span>
                     <ul class="exp-bullet">
-                        <li>Testy biznesowe systemów <strong>CRM i Billing</strong> oraz rozliczeń klienta.</li>
+                        <li>
+                            Testy akceptacyjne (UAT) systemów <strong>CRM i Billing</strong> oraz rozliczeń klienta.
+                        </li>
+                        <li>
+                            Łącznik między działem biznesowym a IT — doprecyzowanie wymagań i walidacja zmian.
+                        </li>
                     </ul>
                 </div>
             </section>
 
             <section>
-                <h2>Wykształcenie</h2>
-                <div class="edu-item">
-                    <strong>Magister Zarządzania Projektami</strong> | WSZiP w Warszawie
-                </div>
-            </section>
-
-            <section>
-                <h2>Certyfikaty i Kursy</h2>
+                <h2><span class="section-num">03</span>Certyfikaty i Edukacja</h2>
                 <div class="cert-grid">
-                    <div class="cert-item"><strong>Google AI 3.0 (2026)</strong> Optymalizacja procesów AI.</div>
-                    <div class="cert-item"><strong>Azure AI Fundamentals</strong> Podstawy AI w chmurze.</div>
-                    <div class="cert-item"><strong>ISTQB Foundation</strong> Certyfikat testerski.</div>
-                    <div class="cert-item"><strong>Automatyzacja Testów</strong> Coders Lab.</div>
+                    <div class="cert-item">
+                        <strong>Google AI 3.0 (2026)</strong>
+                        Umiejętności Jutra — AI w pracy
+                    </div>
+                    <div class="cert-item">
+                        <strong>Azure AI Fundamentals</strong>
+                        Microsoft — podstawy AI w chmurze
+                    </div>
+                    <div class="cert-item">
+                        <strong>ISTQB Foundation</strong>
+                        Międzynarodowy certyfikat testerski
+                    </div>
+                    <div class="cert-item">
+                        <strong>Automatyzacja Testów</strong>
+                        Coders Lab — Selenium, Java
+                    </div>
+                </div>
+
+                <div class="edu-item" style="margin-top: 6px;">
+                    <strong>Magister, Zarządzanie Projektami</strong> · Uczelnia Techniczno-Handlowa, Warszawa
+                    <span class="edu-date">2005 — 2010</span>
                 </div>
             </section>
 
