@@ -85,6 +85,7 @@
 
         html {
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -257,6 +258,19 @@
             gap: 40px;
         }
 
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: relative;
+            z-index: 3;
+        }
+
         .hero-tag {
             font-family: var(--mono);
             color: var(--accent);
@@ -315,6 +329,7 @@
             padding: 12px 28px;
             background: var(--accent-gradient);
             color: #fff;
+            -webkit-text-fill-color: #fff;
             text-decoration: none;
             border-radius: 50px;
             font-weight: bold;
@@ -323,6 +338,9 @@
             margin-right: 8px;
             margin-bottom: 8px;
             font-size: 0.95rem;
+            position: relative;
+            z-index: 3;
+            cursor: pointer;
         }
 
         .cta-button.secondary {
@@ -338,6 +356,7 @@
 
         .hero-img-container {
             position: relative;
+            z-index: 1;
             width: 280px;
             height: 280px;
             flex-shrink: 0;
@@ -632,12 +651,36 @@
         }
 
         /* Otwarty na */
+        #contact {
+            scroll-margin-top: 72px;
+        }
+
         .open-section {
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.06));
             border: 1px solid var(--accent);
             border-radius: 24px;
             padding: 36px;
             position: relative;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 20px;
+            margin-top: 8px;
+        }
+
+        .contact-email {
+            font-family: var(--mono);
+            font-size: 0.95rem;
+            color: var(--accent);
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
         }
 
         .open-section::before {
@@ -807,6 +850,10 @@
             gap: 8px;
         }
 
+        .reveal:not(.active) .cta-button {
+            pointer-events: auto;
+        }
+
         @media (max-width: 768px) {
             .status-bar {
                 position: static;
@@ -969,7 +1016,7 @@
                     takich jak Player i HBO Max.
                 </p>
                 <div class="cta-group">
-                    <a href="mailto:pawelgajger@gmail.com" class="cta-button">Skontaktuj się</a>
+                    <a href="#contact" class="cta-button">Skontaktuj się</a>
                 </div>
             </div>
 
@@ -1199,7 +1246,12 @@
                     realnie przyspiesza pracę zespołów inżynierskich. Chętnie pogadam — nawet jeśli to luźna
                     rozmowa o branży.
                 </p>
-                <a href="mailto:pawelgajger@gmail.com" class="cta-button" style="margin-top: 4px;">Napisz e-mail</a>
+                <div class="contact-actions">
+                    <a href="mailto:pawelgajger@gmail.com?subject=Kontakt%20ze%20strony%20pawelgajger.github.io"
+                        class="cta-button">Napisz e-mail</a>
+                    <a href="mailto:pawelgajger@gmail.com?subject=Kontakt%20ze%20strony%20pawelgajger.github.io"
+                        class="contact-email">pawelgajger@gmail.com</a>
+                </div>
             </div>
         </section>
     </div>
