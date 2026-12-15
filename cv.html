@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV — Paweł Gajger | Senior QA Engineer · AdTech & Streaming</title>
-    <meta name="description" content="CV Paweł Gajger — Senior QA Engineer z 13-letnim doświadczeniem w AdTech, DAI i platformach streamingowych Player.pl i MAX.">
+    <meta name="description"
+        content="CV Paweł Gajger — Senior QA Engineer, 13 lat w QA, AdTech, DAI, Player.pl, HBO Max. Warszawa.">
     <link rel="canonical" href="https://pawelgajger.github.io/cv.html">
     <link rel="icon" href="https://pawelgajger.github.io/pawel.png" type="image/png">
     <meta property="og:title" content="CV — Paweł Gajger | Senior QA Engineer">
-    <meta property="og:description" content="Senior QA Engineer · AdTech, DAI, Player.pl i MAX. CV do pobrania i druku.">
+    <meta property="og:description" content="Senior QA · AdTech & DAI · Streaming · CV PDF">
     <meta property="og:image" content="https://pawelgajger.github.io/pawel.png">
     <meta property="og:url" content="https://pawelgajger.github.io/cv.html">
     <meta property="og:type" content="website">
@@ -22,74 +23,101 @@
         :root {
             --bg: #0f172a;
             --card: #1e293b;
+            --card-border: rgba(56, 189, 248, 0.18);
             --accent: #38bdf8;
-            --accent-secondary: #818cf8;
             --text: #f1f5f9;
-            --muted: #94a3b8;
+            --muted: #b8c5d9;
             --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
             --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
-            --sans: 'Segoe UI', sans-serif;
+            --sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: var(--sans);
         }
 
         body {
-            background: #334155;
+            font-family: var(--sans);
+            background: #1e293b;
             color: var(--text);
-            line-height: 1.35;
+            line-height: 1.4;
+            padding: 20px 16px 40px;
+        }
+
+        .toolbar {
+            max-width: 210mm;
+            margin: 0 auto 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .toolbar a,
+        .toolbar button {
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+        }
+
+        .toolbar a.secondary,
+        .toolbar button.secondary {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            box-shadow: none;
         }
 
         .cv-page {
             background: var(--bg);
             width: 210mm;
-            height: 297mm;
-            padding: 10mm 12mm;
+            min-height: 297mm;
             margin: 0 auto;
+            padding: 11mm 12mm 10mm;
             display: grid;
-            grid-template-columns: 215px 1fr;
-            gap: 22px;
-            overflow: hidden;
+            grid-template-columns: 62mm 1fr;
+            gap: 7mm 6mm;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            border-radius: 6px;
+            border: 1px solid var(--card-border);
             position: relative;
         }
 
-        /* Print button - widoczny tylko na ekranie */
-        .print-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 10px 18px;
+        .cv-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
             background: var(--gradient);
-            color: #fff;
-            border: none;
-            border-radius: 50px;
-            font-family: var(--sans);
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3);
-            z-index: 100;
+            border-radius: 6px 6px 0 0;
         }
-        .print-btn:hover { transform: translateY(-2px); }
 
-        /* SIDEBAR */
+        /* —— Sidebar —— */
         .sidebar {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             border-right: 1px solid var(--card);
-            padding-right: 14px;
+            padding-right: 5mm;
         }
 
         .photo-container {
-            width: 120px;
-            height: 120px;
+            width: 26mm;
+            height: 26mm;
             margin: 0 auto;
-            position: relative;
         }
 
         .photo-img {
@@ -98,470 +126,501 @@
             object-fit: cover;
             border-radius: 50%;
             border: 2px solid var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
         }
 
-        h1 {
-            font-size: 21px;
+        .identity h1 {
+            font-size: 15px;
             text-align: center;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-top: 4px;
+            line-height: 1.15;
         }
 
         .tagline {
             font-family: var(--mono);
-            font-size: 10px;
+            font-size: 7.5pt;
             text-align: center;
             color: var(--accent);
-            letter-spacing: 0.05em;
-            margin-top: 2px;
+            letter-spacing: 0.06em;
+            margin-top: 3px;
         }
 
         .availability {
             font-family: var(--mono);
-            font-size: 9px;
+            font-size: 7pt;
             text-align: center;
             color: #4ade80;
             margin-top: 2px;
-            letter-spacing: 0.05em;
         }
 
-        h3 {
+        .side-head {
             font-family: var(--mono);
-            font-size: 10px;
+            font-size: 7.5pt;
             text-transform: uppercase;
             color: var(--accent);
+            letter-spacing: 0.12em;
             border-bottom: 1px solid var(--card);
-            padding-bottom: 3px;
+            padding-bottom: 2px;
             margin-top: 4px;
-            letter-spacing: 0.08em;
         }
 
-        .list {
+        .side-list {
             list-style: none;
-            font-size: 10.5px;
-            margin-top: 4px;
-        }
-
-        .list li {
-            margin-bottom: 3px;
+            font-size: 8.5pt;
             color: var(--muted);
-            line-height: 1.4;
         }
 
-        .list li strong { color: var(--text); }
-
-        .list.contact li {
-            display: flex;
-            gap: 6px;
-            align-items: baseline;
+        .side-list li {
+            margin-bottom: 2px;
+            line-height: 1.35;
         }
 
-        .list.contact .label {
-            font-family: var(--mono);
-            font-size: 8.5px;
+        .side-list strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .side-list a {
             color: var(--accent);
-            min-width: 28px;
-            letter-spacing: 0.05em;
+            text-decoration: none;
+            word-break: break-all;
         }
 
-        /* MAIN */
-        .main-content {
+        .side-list a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 4px;
+            font-size: 8pt;
+        }
+
+        .contact-row .lbl {
+            font-family: var(--mono);
+            font-size: 7pt;
+            color: var(--accent);
+            min-width: 22px;
+        }
+
+        .skill-chip-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+            margin-top: 3px;
+        }
+
+        .skill-chip {
+            font-family: var(--mono);
+            font-size: 6.5pt;
+            padding: 2px 5px;
+            border-radius: 3px;
+            border: 1px solid var(--card-border);
+            color: var(--muted);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* —— Main —— */
+        .main {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 2px;
+            min-width: 0;
         }
 
-        h2 {
+        .section-title {
             font-family: var(--mono);
-            font-size: 12px;
+            font-size: 9.5pt;
             color: var(--accent);
             text-transform: uppercase;
-            border-bottom: 1px solid var(--card);
-            padding-bottom: 3px;
-            margin: 10px 0 6px 0;
             letter-spacing: 0.1em;
+            border-bottom: 1px solid var(--card);
+            padding-bottom: 2px;
+            margin: 6px 0 4px;
             display: flex;
             align-items: baseline;
-            gap: 10px;
+            gap: 8px;
         }
 
-        h2:first-of-type { margin-top: 0; }
+        .section-title:first-child {
+            margin-top: 0;
+        }
 
-        h2 .section-num {
-            font-size: 9px;
+        .section-title .num {
+            font-size: 7.5pt;
             color: var(--muted);
             font-weight: 400;
         }
 
         .summary {
-            font-size: 11px;
+            font-size: 9.5pt;
             color: var(--text);
             text-align: justify;
-            margin-bottom: 6px;
-            line-height: 1.45;
+            hyphens: auto;
+            line-height: 1.42;
         }
 
-        .summary strong { color: var(--accent); }
+        .summary strong {
+            color: var(--accent);
+            font-weight: 600;
+        }
 
-        /* Stats row */
-        .stats-row {
+        .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 6px 0 4px 0;
+            gap: 5px;
+            margin: 6px 0 2px;
         }
 
-        .stat-card {
+        .stat {
             background: var(--card);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            border: 1px solid var(--card-border);
             border-radius: 4px;
-            padding: 6px 8px;
+            padding: 5px 4px;
             text-align: center;
         }
 
-        .stat-card .num {
+        .stat .n {
             font-family: var(--mono);
-            font-size: 14px;
+            font-size: 12pt;
             font-weight: 700;
             color: var(--accent);
             line-height: 1;
         }
 
-        .stat-card .label {
+        .stat .l {
             font-family: var(--mono);
-            font-size: 7.5px;
+            font-size: 6.5pt;
             color: var(--muted);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-top: 3px;
+            letter-spacing: 0.04em;
+            margin-top: 2px;
             line-height: 1.2;
         }
 
-        /* Experience */
-        .exp-item {
-            margin-bottom: 8px;
+        .job {
+            margin-bottom: 6px;
         }
 
-        .exp-header {
+        .job-head {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .exp-title {
-            font-size: 12.5px;
-            font-weight: bold;
+        .job-title {
+            font-size: 10.5pt;
+            font-weight: 700;
             color: #fff;
         }
 
-        .exp-date {
-            font-family: var(--mono);
-            font-size: 9.5px;
-            color: var(--accent);
-            font-weight: bold;
-            letter-spacing: 0.04em;
-            white-space: nowrap;
-        }
-
-        .exp-company {
-            font-size: 11px;
-            font-weight: 600;
-            display: block;
-            margin-bottom: 3px;
-            color: var(--muted);
-        }
-
-        .exp-bullet {
-            list-style: none;
-            padding-left: 10px;
-        }
-
-        .exp-bullet li {
-            font-size: 10.5px;
-            color: var(--muted);
-            margin-bottom: 2px;
-            position: relative;
-            line-height: 1.4;
-        }
-
-        .exp-bullet li::before {
-            content: '▹';
-            position: absolute;
-            left: -10px;
-            color: var(--accent);
-        }
-
-        .exp-bullet li strong { color: var(--text); }
-
-        /* Flagship marker */
-        .flagship {
+        .job-badge {
             display: inline-block;
             font-family: var(--mono);
-            font-size: 8px;
-            letter-spacing: 0.15em;
-            padding: 1px 6px;
-            background: rgba(56, 189, 248, 0.15);
+            font-size: 6pt;
+            letter-spacing: 0.1em;
+            padding: 1px 5px;
+            margin-left: 4px;
             border: 1px solid var(--accent);
             border-radius: 3px;
             color: var(--accent);
-            text-transform: uppercase;
-            margin-left: 6px;
             vertical-align: middle;
         }
 
-        /* Certificates */
-        .cert-grid {
+        .job-date {
+            font-family: var(--mono);
+            font-size: 8pt;
+            color: var(--accent);
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .job-org {
+            font-size: 9pt;
+            color: var(--muted);
+            font-weight: 600;
+            margin: 1px 0 3px;
+        }
+
+        .bullets {
+            list-style: none;
+            padding-left: 9px;
+        }
+
+        .bullets li {
+            font-size: 9pt;
+            color: var(--muted);
+            margin-bottom: 1.5px;
+            position: relative;
+            line-height: 1.38;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .bullets li::before {
+            content: '▹';
+            position: absolute;
+            left: -9px;
+            color: var(--accent);
+        }
+
+        .bullets li strong {
+            color: var(--text);
+        }
+
+        .certs {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 5px;
+            gap: 4px;
         }
 
-        .cert-item {
+        .cert {
             background: var(--card);
-            padding: 5px 7px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 3px;
-            font-size: 10px;
+            padding: 4px 6px;
+            font-size: 8pt;
             color: var(--muted);
-            line-height: 1.4;
+            line-height: 1.35;
         }
 
-        .cert-item strong {
-            color: var(--accent);
+        .cert strong {
             display: block;
             font-family: var(--mono);
-            font-size: 9.5px;
-            letter-spacing: 0.03em;
-            margin-bottom: 2px;
-        }
-
-        /* Education */
-        .edu-item {
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .edu-item strong { color: #fff; }
-
-        .edu-item .edu-date {
-            font-family: var(--mono);
-            font-size: 9.5px;
+            font-size: 7.5pt;
             color: var(--accent);
-            margin-left: 6px;
+            margin-bottom: 1px;
         }
 
-        .footer-rodo {
-            font-size: 7.5px;
+        .edu {
+            font-size: 9pt;
             color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .edu strong {
+            color: #fff;
+        }
+
+        .edu .when {
+            font-family: var(--mono);
+            font-size: 8pt;
+            color: var(--accent);
+            margin-left: 4px;
+        }
+
+        .rodo {
             margin-top: auto;
-            padding-top: 6px;
+            padding-top: 5px;
             border-top: 1px solid var(--card);
+            font-size: 7pt;
+            color: var(--muted);
             font-style: italic;
         }
 
         @media print {
-            body { background: none; }
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .toolbar {
+                display: none !important;
+            }
+
             .cv-page {
                 box-shadow: none;
+                border: none;
+                border-radius: 0;
                 margin: 0;
+                width: 100%;
+                min-height: auto;
             }
-            .print-btn { display: none; }
+
             * {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
+            }
+        }
+
+        @media screen and (max-width: 800px) {
+            .cv-page {
+                width: 100%;
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--card);
+                padding-right: 0;
+                padding-bottom: 12px;
             }
         }
     </style>
 </head>
 
 <body>
-    <button class="print-btn" onclick="window.print()">🖨 Drukuj / Zapisz PDF</button>
-    <a class="print-btn" href="cv.pdf" style="right: 210px; text-decoration: none;">⬇ Pobierz PDF</a>
 
-    <div class="cv-page">
+    <div class="toolbar">
+        <a href="https://pawelgajger.github.io/" class="secondary">← Strona główna</a>
+        <a href="cv.pdf">⬇ Pobierz PDF</a>
+        <button type="button" onclick="window.print()">🖨 Drukuj / Zapisz PDF</button>
+    </div>
+
+    <article class="cv-page">
         <aside class="sidebar">
-            <div class="photo-container"><img src="pawel.png" class="photo-img" alt="Paweł Gajger"></div>
-            <div>
+            <div class="photo-container">
+                <img src="pawel.png" class="photo-img" alt="Zdjęcie: Paweł Gajger">
+            </div>
+            <div class="identity">
                 <h1>Paweł Gajger</h1>
-                <p class="tagline">Senior QA · AdTech · DAI</p>
+                <p class="tagline">Senior QA Engineer · AdTech · DAI</p>
                 <p class="availability">● Otwarty na nowe wyzwania</p>
             </div>
 
-            <h3>⟶ Kontakt</h3>
-            <ul class="list contact">
-                <li><span class="label">mail</span> pawelgajger@gmail.com</li>
-                <li><span class="label">loc</span> Warszawa, PL</li>
-                <li><span class="label">in</span> linkedin.com/in/paweł-gajger</li>
-                <li><span class="label">web</span> pawelgajger.github.io</li>
+            <h2 class="side-head">Kontakt</h2>
+            <ul class="side-list">
+                <li class="contact-row"><span class="lbl">mail</span>
+                    <a href="mailto:pawelgajger@gmail.com">pawelgajger@gmail.com</a>
+                </li>
+                <li class="contact-row"><span class="lbl">loc</span> Warszawa, Polska</li>
+                <li class="contact-row"><span class="lbl">web</span>
+                    <a href="https://pawelgajger.github.io/">pawelgajger.github.io</a>
+                </li>
+                <li class="contact-row"><span class="lbl">in</span>
+                    <a href="https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161/">LinkedIn</a>
+                </li>
             </ul>
 
-            <h3>⟶ Specjalizacja</h3>
-            <ul class="list">
-                <li><strong>AdTech & DAI:</strong> SDK, VAST/VMAP, tracking</li>
+            <h2 class="side-head">Stack</h2>
+            <div class="skill-chip-wrap">
+                <span class="skill-chip">Playwright</span>
+                <span class="skill-chip">Selenium</span>
+                <span class="skill-chip">Postman</span>
+                <span class="skill-chip">Charles</span>
+                <span class="skill-chip">ProxyMan</span>
+                <span class="skill-chip">Snowflake</span>
+                <span class="skill-chip">Kibana</span>
+                <span class="skill-chip">SQL</span>
+                <span class="skill-chip">JIRA</span>
+                <span class="skill-chip">Cursor</span>
+            </div>
+
+            <h2 class="side-head">Platformy</h2>
+            <ul class="side-list">
                 <li><strong>Streaming:</strong> Player.pl, MAX, TVN24 GO</li>
-                <li><strong>SmartTV:</strong> Tizen, WebOS, AndroidTV, tvOS, FireTV</li>
-                <li><strong>Mobile:</strong> Android, iOS, PWA</li>
-                <li><strong>Integracje:</strong> WP, Play, Canal+, Orange</li>
+                <li><strong>AdTech:</strong> SDK, VAST/VMAP, DAI</li>
+                <li><strong>CTV:</strong> Tizen, WebOS, Android TV, tvOS, Fire TV</li>
+                <li><strong>Mobile:</strong> Android, iOS, PWA · SauceLabs</li>
             </ul>
 
-            <h3>⟶ Tech Stack</h3>
-            <ul class="list">
-                <li><strong>Auto:</strong> Playwright, Selenium, Postman</li>
-                <li><strong>Debug:</strong> Charles, ProxyMan</li>
-                <li><strong>Data:</strong> SQL, Snowflake, Kibana</li>
-                <li><strong>Web:</strong> HTML, CSS, JS, podstawy Pythona</li>
-            </ul>
-
-            <h3>⟶ AI & Automation</h3>
-            <ul class="list">
-                <li><strong>Cursor &amp; Claude</strong> — główne narzędzia AI</li>
+            <h2 class="side-head">AI</h2>
+            <ul class="side-list">
+                <li><strong>Cursor &amp; Claude</strong> — codziennie (kod, automatyzacja)</li>
                 <li>Inne <strong>LLM-y</strong> — okazjonalnie</li>
-                <li><strong>Next.js / Vercel</strong> — narzędzia wewn.</li>
+                <li><strong>Next.js / Vercel</strong> — narzędzia wewnętrzne</li>
             </ul>
 
-            <h3>⟶ Języki</h3>
-            <ul class="list">
-                <li>🇵🇱 Polski — natywny</li>
-                <li>🇬🇧 Angielski — <strong>B2+ (zaawansowany)</strong></li>
+            <h2 class="side-head">Języki</h2>
+            <ul class="side-list">
+                <li>Polski — native</li>
+                <li>Angielski — <strong>B2+</strong> (biznes / tech)</li>
             </ul>
         </aside>
 
-        <main class="main-content">
-            <section>
-                <h2><span class="section-num">01</span> Podsumowanie</h2>
-                <p class="summary">
-                    Senior QA Engineer z <strong>13-letnim doświadczeniem w QA</strong> w testowaniu systemów IT,
-                    od <strong>8 lat</strong> w TVN Warner Bros. Discovery. Specjalizuję się w <strong>AdTech</strong>
-                    i <strong>Dynamic Ad Insertion (DAI)</strong> oraz certyfikacji aplikacji
-                    SmartTV i Mobile dla platform Player.pl i MAX. Jako jedyny tester odpowiadałem
-                    za uruchomienie <strong>pierwszego kanału DAI w Polsce</strong> (TVN HD, październik 2022).
-                </p>
+        <main class="main">
+            <h2 class="section-title"><span class="num">01</span> Podsumowanie</h2>
+            <p class="summary">
+                Senior QA Engineer z <strong>13-letnim doświadczeniem w QA</strong> w zapewnianiu jakości systemów
+                i aplikacji IT, w tym od <strong>8 lat</strong> w TVN Warner Bros. Discovery. Specjalizuję się w
+                testowaniu <strong>AdTech</strong>, technologii <strong>Dynamic Ad Insertion (DAI)</strong> oraz
+                aplikacji <strong>Smart TV, Mobile i Web</strong> dla platform streamingowych (m.in. Player, HBO Max).
+                Łączę testy manualne i automatyczne z analizą logów, requestów i danych (Snowflake, Kibana).
+                <strong>Pierwszy kanał DAI w Polsce</strong> (TVN HD, 10.2022) — certyfikacja jako jedyny tester.
+            </p>
 
-                <div class="stats-row">
-                    <div class="stat-card">
-                        <div class="num">13</div>
-                        <div class="label">Lat<br>w QA</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="num">8</div>
-                        <div class="label">Lat<br>w WBD</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="num">~30</div>
-                        <div class="label">Kanałów DAI<br>uruchomionych</div>
-                    </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="n">13</div>
+                    <div class="l">Lat w QA</div>
                 </div>
-            </section>
-
-            <section>
-                <h2><span class="section-num">02</span> Doświadczenie</h2>
-
-                <div class="exp-item">
-                    <div class="exp-header">
-                        <span class="exp-title">Senior QA Engineer<span class="flagship" aria-hidden="true">★ AdTech & DAI</span></span>
-                        <span class="exp-date">03.2019 — OBECNIE</span>
-                    </div>
-                    <span class="exp-company">TVN | Warner Bros. Discovery · Warszawa</span>
-                    <ul class="exp-bullet">
-                        <li>
-                            <strong>Pierwszy kanał DAI w Polsce</strong> — jako jedyny tester odpowiadałem
-                            za certyfikację TVN HD (październik 2022). Grupa TVN była pierwszym podmiotem
-                            w PL wdrażającym DAI w telewizji linearnej.
-                        </li>
-                        <li>
-                            Skalowanie DAI w Player.pl: +6 kanałów własnych TVN, +2 kanały newsowe
-                            (TVN24, TVN24 BiS), ~20 kanałów FAST.
-                        </li>
-                        <li>
-                            Integracje DAI z operatorami zewnętrznymi: <strong>WP Pilot</strong> (live, luty 2025),
-                            w trakcie wdrożeń: <strong>Play (P4), Canal+, Orange</strong>.
-                        </li>
-                        <li>
-                            Pełne testy AdTech aplikacji <strong>MAX</strong> przed go-live w Polsce (2024) —
-                            walidacja przepływu reklam i kompatybilności SmartTV/Mobile.
-                        </li>
-                        <li>
-                            Testy debugujące i analiza logów w <strong>Snowflake, Kibana, ProxyMan</strong>;
-                            automatyzacja testów API w Postman/JS.
-                        </li>
-                        <li>
-                            Certyfikacja aplikacji na SmartTV (Tizen, WebOS, AndroidTV, tvOS, FireTV)
-                            oraz mobile (Android/iOS — real devices i SauceLabs).
-                        </li>
-                    </ul>
+                <div class="stat">
+                    <div class="n">8</div>
+                    <div class="l">Lat w WBD</div>
                 </div>
-
-                <div class="exp-item">
-                    <div class="exp-header">
-                        <span class="exp-title">Software Tester</span>
-                        <span class="exp-date">11.2017 — 02.2019</span>
-                    </div>
-                    <span class="exp-company">Polkomtel · Warszawa</span>
-                    <ul class="exp-bullet">
-                        <li>
-                            QA krytycznych systemów sprzedażowych i obsługi klienta dla Plus i Cyfrowy Polsat —
-                            integracje z systemami billingowymi i backendowymi.
-                        </li>
-                        <li>
-                            Testy E2E systemów <strong>CRM i CMS</strong> ze szczególnym uwzględnieniem logiki biznesowej.
-                        </li>
-                        <li>
-                            Wdrożenie systemu <strong>Wyrocznia 2.0</strong> we współpracy z Huawei.
-                        </li>
-                    </ul>
+                <div class="stat">
+                    <div class="n">~30</div>
+                    <div class="l">Kanałów DAI</div>
                 </div>
+            </div>
 
-                <div class="exp-item">
-                    <div class="exp-header">
-                        <span class="exp-title">Customer Care Specialist / Biznes Tester</span>
-                        <span class="exp-date">06.2013 — 10.2017</span>
-                    </div>
-                    <span class="exp-company">Cyfrowy Polsat · Warszawa</span>
-                    <ul class="exp-bullet">
-                        <li>
-                            Testy akceptacyjne (UAT) systemów <strong>CRM i Billing</strong> oraz rozliczeń klienta.
-                        </li>
-                        <li>
-                            Łącznik między działem biznesowym a IT — doprecyzowanie wymagań i walidacja zmian.
-                        </li>
-                    </ul>
+            <h2 class="section-title"><span class="num">02</span> Doświadczenie</h2>
+
+            <div class="job">
+                <div class="job-head">
+                    <span class="job-title">Senior QA Engineer<span class="job-badge">AdTech &amp; DAI</span></span>
+                    <span class="job-date">03.2019 — obecnie</span>
                 </div>
-            </section>
+                <p class="job-org">TVN | Warner Bros. Discovery · Warszawa</p>
+                <ul class="bullets">
+                    <li>Testy <strong>AdTech / DAI</strong>: SDK reklamowe, VAST/VMAP, tracking, emisja reklam,
+                        raportowanie; analiza eventów w <strong>Snowflake</strong> i <strong>Kibana</strong>.</li>
+                    <li>Skalowanie DAI w Player.pl (~30 kanałów): kanały własne TVN, newsowe, FAST; integracje z
+                        operatorami (<strong>WP Pilot</strong> live; <strong>Play, Canal+, Orange</strong>).</li>
+                    <li>Testy platform <strong>Player.pl, TVN24 GO, MAX</strong> (go-live PL 2024) — CTV, mobile, web;
+                        urządzenia fizyczne i <strong>SauceLabs</strong>.</li>
+                    <li>Automatyzacja API (<strong>Postman</strong>/JS), <strong>Playwright</strong>; debug
+                        <strong>Charles / ProxyMan</strong>; współpraca w środowisku AWS.</li>
+                </ul>
+            </div>
 
-            <section>
-                <h2><span class="section-num">03</span> Certyfikaty i Edukacja</h2>
-                <div class="cert-grid">
-                    <div class="cert-item">
-                        <strong>Google AI 3.0 (2026)</strong>
-                        Umiejętności Jutra — AI w pracy
-                    </div>
-                    <div class="cert-item">
-                        <strong>Azure AI Fundamentals</strong>
-                        Microsoft — podstawy AI w chmurze
-                    </div>
-                    <div class="cert-item">
-                        <strong>ISTQB Foundation</strong>
-                        Międzynarodowy certyfikat testerski
-                    </div>
-                    <div class="cert-item">
-                        <strong>Automatyzacja Testów</strong>
-                        Coders Lab — Selenium, Java
-                    </div>
+            <div class="job">
+                <div class="job-head">
+                    <span class="job-title">Software Tester</span>
+                    <span class="job-date">11.2017 — 02.2019</span>
                 </div>
+                <p class="job-org">Polkomtel · Warszawa</p>
+                <ul class="bullets">
+                    <li>QA systemów sprzedaży i obsługi klienta (Plus, Cyfrowy Polsat), integracje billingowe.</li>
+                    <li>Testy <strong>CRM / CMS</strong>; wdrożenie <strong>Wyrocznia 2.0</strong> (Huawei).</li>
+                </ul>
+            </div>
 
-                <div class="edu-item" style="margin-top: 6px;">
-                    <strong>Magister, Zarządzanie Projektami</strong> · Uczelnia Techniczno-Handlowa, Warszawa
-                    <span class="edu-date">2005 — 2010</span>
+            <div class="job">
+                <div class="job-head">
+                    <span class="job-title">Biznes Tester / Customer Care</span>
+                    <span class="job-date">06.2013 — 10.2017</span>
                 </div>
-            </section>
+                <p class="job-org">Cyfrowy Polsat · Warszawa</p>
+                <ul class="bullets">
+                    <li>UAT systemów <strong>CRM i Billing</strong>; testy rozliczeń klienta.</li>
+                    <li>Łącznik biznes–IT: doprecyzowanie wymagań, walidacja zmian produkcyjnych.</li>
+                </ul>
+            </div>
 
-            <p class="footer-rodo">
-                Wyrażam zgodę na przetwarzanie danych osobowych dla potrzeb procesu rekrutacji zgodnie z RODO.
+            <h2 class="section-title"><span class="num">03</span> Certyfikaty i edukacja</h2>
+            <div class="certs">
+                <div class="cert"><strong>Google AI 3.0 (2026)</strong> Umiejętności Jutra</div>
+                <div class="cert"><strong>Azure AI Fundamentals</strong> Microsoft</div>
+                <div class="cert"><strong>ISTQB Foundation</strong> GASQ · 2021</div>
+                <div class="cert"><strong>Automatyzacja testów</strong> Coders Lab · Selenium</div>
+            </div>
+            <p class="edu">
+                <strong>Magister, Zarządzanie projektami</strong> · Uczelnia Techniczno-Handlowa, Warszawa
+                <span class="when">2005 — 2010</span>
+            </p>
+
+            <p class="rodo">
+                Wyrażam zgodę na przetwarzanie danych osobowych na potrzeby procesu rekrutacji (RODO).
             </p>
         </main>
-    </div>
+    </article>
+
 </body>
 
 </html>
