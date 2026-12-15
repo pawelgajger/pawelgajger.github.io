@@ -12,7 +12,8 @@
     <meta name="keywords"
         content="Paweł Gajger, QA Engineer, AdTech Specialist, Dynamic Ad Insertion, DAI, VAST, VMAP, SmartTV Tester, QA Warszawa, Warner Bros Discovery QA, Playwright, Postman, OpenAI, n8n">
     <meta name="author" content="Paweł Gajger">
-    <link rel="canonical" href="https://pawelgajger.github.io">
+    <link rel="canonical" href="https://pawelgajger.github.io/">
+    <link rel="icon" href="https://pawelgajger.github.io/pawel.png" type="image/png">
 
     <meta property="og:title" content="Paweł Gajger | Senior QA Engineer · AdTech & Streaming">
     <meta property="og:description"
@@ -65,7 +66,7 @@
         :root {
             --bg-dark: #0f172a;
             --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
+            --text-muted: #b8c5d9;
             --accent: #38bdf8;
             --accent-secondary: #818cf8;
             --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
@@ -82,6 +83,10 @@
             font-family: var(--sans);
         }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
@@ -96,6 +101,7 @@
             left: -50%;
             width: 200%;
             height: 200%;
+            pointer-events: none;
             background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
                 radial-gradient(circle at 80% 20%, rgba(129, 140, 248, 0.08) 0%, transparent 50%);
             z-index: -1;
@@ -129,6 +135,33 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px 14px;
+            flex: 1 1 auto;
+        }
+
+        .site-nav a {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+        }
+
+        .site-nav a:hover,
+        .site-nav a:focus-visible {
+            color: var(--accent);
+        }
+
+        .site-nav .nav-linkedin {
+            color: var(--accent);
         }
 
         .status-bar .brand {
@@ -359,9 +392,9 @@
             position: relative;
             overflow: hidden;
             display: grid;
-            grid-template-columns: 1fr 220px;
-            gap: 36px;
-            align-items: start;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px 36px;
+            align-items: center;
         }
 
         .spotlight::before {
@@ -370,7 +403,7 @@
             top: 18px;
             right: 22px;
             font-family: var(--mono);
-            font-size: 0.68rem;
+            font-size: 0.76rem;
             letter-spacing: 0.2em;
             color: var(--accent);
             border: 1px solid var(--accent);
@@ -401,7 +434,7 @@
 
         .spotlight p:last-child {
             margin-bottom: 0;
-            color: var(--text-muted);
+            color: #c9d4e6;
         }
 
         .spotlight strong {
@@ -410,12 +443,15 @@
 
         .spotlight-stats {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
-            padding-top: 40px;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 0;
         }
 
         .stat {
+            flex: 1 1 calc(33.333% - 12px);
+            min-width: 120px;
             background: rgba(15, 23, 42, 0.5);
             border: 1px solid var(--glass-border);
             border-radius: 12px;
@@ -438,8 +474,8 @@
 
         .stat .label {
             font-family: var(--mono);
-            font-size: 0.7rem;
-            color: var(--text-muted);
+            font-size: 0.78rem;
+            color: #c5d0e3;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             line-height: 1.4;
@@ -475,7 +511,7 @@
 
         .skill-card .card-tag {
             font-family: var(--mono);
-            font-size: 0.65rem;
+            font-size: 0.74rem;
             letter-spacing: 0.18em;
             color: var(--text-muted);
             text-transform: uppercase;
@@ -546,6 +582,12 @@
 
         .timeline-item-content p {
             font-size: 0.95rem;
+            color: #c9d4e6;
+        }
+
+        .timeline-item--flagship .timeline-item-content {
+            border-color: rgba(56, 189, 248, 0.45);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(30, 41, 59, 0.85));
         }
 
         /* Metryki w projektach */
@@ -560,7 +602,7 @@
 
         .metric {
             font-family: var(--mono);
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             padding: 6px 12px;
             background: rgba(56, 189, 248, 0.08);
             border: 1px solid rgba(56, 189, 248, 0.2);
@@ -742,13 +784,27 @@
 
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(16px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
         }
 
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         @media (max-width: 768px) {
@@ -834,6 +890,42 @@
             .section-head h2 {
                 font-size: 1.4rem;
             }
+
+            .site-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .container {
+                padding: 0 14px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .cta-button {
+                width: 100%;
+                text-align: center;
+                margin-right: 0;
+            }
+
+            .status-bar .availability {
+                font-size: 0.68rem;
+            }
+
+            .site-nav a {
+                font-size: 0.68rem;
+            }
+
+            .spotlight::before,
+            .open-section::before {
+                font-size: 0.62rem;
+                letter-spacing: 0.12em;
+            }
         }
     </style>
 </head>
@@ -843,7 +935,15 @@
     <div class="status-bar">
         <div class="container">
             <div class="brand"><strong>PG</strong> · Senior QA Engineer</div>
-            <div class="availability"><span class="dot"></span> Otwarty na nowe wyzwania</div>
+            <nav class="site-nav" aria-label="Nawigacja główna">
+                <a href="#about">Jak pracuję</a>
+                <a href="#skills">Kompetencje</a>
+                <a href="#experience">Projekty</a>
+                <a href="#contact">Kontakt</a>
+                <a href="https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161/" class="nav-linkedin" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+            </nav>
+            <div class="availability"><span class="dot" aria-hidden="true"></span> Otwarty na nowe wyzwania</div>
         </div>
     </div>
 
@@ -861,14 +961,15 @@
                 </div>
                 <p>
                     QA Engineer z ponad <strong style="color: var(--accent);">12-letnim doświadczeniem</strong>
-                    w jakości systemów IT, od 7 lat w TVN Warner Bros. Discovery. Specjalizuję się
+                    w jakości systemów IT, od ponad 7 lat w TVN Warner Bros. Discovery. Specjalizuję się
                     w <strong style="color: var(--accent);">AdTech</strong> i
                     <strong style="color: var(--accent);">Dynamic Ad Insertion (DAI)</strong> oraz certyfikacji
                     aplikacji SmartTV i Mobile dla platform Player.pl i MAX.
                 </p>
                 <div class="cta-group">
                     <a href="mailto:pawelgajger@gmail.com" class="cta-button">Skontaktuj się</a>
-                    <a href="cv.html" class="cta-button secondary">Wersja CV (PDF)</a>
+                    <a href="cv.pdf" class="cta-button secondary">Wersja CV (PDF)</a>
+                    <a href="cv.html" class="cta-button secondary">CV online (druk)</a>
                 </div>
             </div>
 
@@ -901,8 +1002,8 @@
                         <div class="label">Lat w QA</div>
                     </div>
                     <div class="stat">
-                        <div class="num">7 lat</div>
-                        <div class="label">w TVN<br>Warner Bros. Discovery</div>
+                        <div class="num">7+</div>
+                        <div class="label">Lat w TVN<br>Warner Bros. Discovery</div>
                     </div>
                     <div class="stat">
                         <div class="num">3</div>
@@ -925,6 +1026,7 @@
                         W systemach rozproszonych większość bugów nie ma czystego repro.
                         Najpierw szukam wzorca w Snowflake, Kibanie i requestach — dopiero
                         potem opisuję ścieżkę użytkownika.
+                        <em style="color: #c9d4e6;">Przykład: spike nulli w evencie <code>ad_impression</code> wykryty w Snowflake przed jakimkolwiek zgłoszeniem z produkcji.</em>
                     </p>
                 </div>
                 <div class="how-card">
@@ -934,6 +1036,7 @@
                         Pokrycie 100% przypadków nie istnieje. Priorytetyzuję obszary,
                         w których awaria boli najbardziej — emisja reklam, tracking,
                         kompatybilność SmartTV — i tam inwestuję najwięcej testów.
+                        <em style="color: #c9d4e6;">Przykład: przed release DAI na nowy kanał TV — pełna macierz urządzeń CTV, a dopiero potem regresja web.</em>
                     </p>
                 </div>
                 <div class="how-card">
@@ -943,6 +1046,7 @@
                         LLM-y (OpenAI API), Make i n8n używam do generowania scenariuszy,
                         analizy logów i automatyzacji powtarzalnej roboty. Nie do podejmowania
                         decyzji — od tego jest inżynier.
+                        <em style="color: #c9d4e6;">Przykład: skrypt w n8n parsuje export z Charlesa i podpowiada brakujące pola VAST w kolejce do Jiry.</em>
                     </p>
                 </div>
             </div>
@@ -1001,17 +1105,45 @@
             </div>
             <div class="timeline">
 
+                <div class="timeline-item timeline-item--flagship">
+                    <span class="timeline-date">2022 — 2024</span>
+                    <div class="timeline-item-content">
+                        <h3>
+                            Skalowanie DAI w Player.pl
+                            <span class="highlight-badge" aria-hidden="true">★ Flagship</span>
+                        </h3>
+                        <p>
+                            Październik 2022 — <strong style="color: var(--accent);">jako jedyny tester</strong>
+                            odpowiadałem za certyfikację <strong style="color: var(--accent);">TVN HD</strong>
+                            jako pierwszego kanału DAI w Polsce (grupa TVN była pierwszym podmiotem na
+                            polskim rynku wdrażającym tę technologię w telewizji linearnej). Następnie
+                            sukcesywnie uruchamiałem DAI na kolejnych kanałach Player.pl.
+                        </p>
+                        <div class="metrics">
+                            <span class="metric"><strong>1.</strong> kanał DAI w Polsce</span>
+                            <span class="metric"><strong>+6</strong> kanałów własnych TVN</span>
+                            <span class="metric"><strong>+2</strong> kanały newsowe (TVN24, TVN24 BiS)</span>
+                            <span class="metric"><strong>~20</strong> kanałów FAST</span>
+                            <span class="metric"><strong>~30</strong> kanałów DAI łącznie</span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="timeline-item">
                     <span class="timeline-date">2024 — OBECNIE</span>
                     <div class="timeline-item-content">
                         <h3>DAI z operatorami zewnętrznymi</h3>
-                        <p style="color: var(--text-muted);">
+                        <p>
                             Rozszerzenie technologii <strong style="color: var(--accent);">Dynamic Ad Insertion</strong>
                             poza własne platformy. Luty 2025 — kanały TVN jako
                             <strong style="color: var(--accent);">pierwsze w PL udostępniły DAI zewnętrznemu
                                 operatorowi OTT/TV</strong> (WP Pilot). W trakcie kolejne wdrożenia:
                             <strong style="color: var(--accent);">Play (P4), Canal+ i Orange</strong> —
                             zarówno dla kanałów grupy TVN, jak i własnych kanałów operatorów.
+                            <strong style="color: var(--accent);">Operator</strong> to partner OTT/TV (np. WP Pilot);
+                            <strong style="color: var(--accent);">kanały DAI</strong> to poszczególne stacje linearne
+                            udostępniane w jego aplikacji — stąd różnica między <em>1 operatorem live</em> a
+                            <em>~30 kanałami</em> na Player.pl.
                         </p>
                         <div class="metrics">
                             <span class="metric"><strong>1</strong> operator live (WP Pilot)</span>
@@ -1024,9 +1156,9 @@
                     <span class="timeline-date">2024</span>
                     <div class="timeline-item-content">
                         <h3>Launch serwisu MAX w Polsce</h3>
-                        <p style="color: var(--text-muted);">
+                        <p>
                             Pełne testy <strong style="color: var(--accent);">AdTech</strong> aplikacji MAX
-                            przed go-live. Kompleksowa walidacja przepływu reklam, kompatybilności
+                            przed go-live (2024). Kompleksowa walidacja przepływu reklam, kompatybilności
                             <strong style="color: var(--accent);">SmartTV (Tizen, WebOS, AndroidTV)</strong>
                             oraz urządzeń mobilnych przed migracją milionów użytkowników z HBO Max.
                         </p>
@@ -1034,39 +1166,18 @@
                 </div>
 
                 <div class="timeline-item">
-                    <span class="timeline-date">2022 — 2024</span>
-                    <div class="timeline-item-content">
-                        <h3>
-                            Skalowanie DAI w Player.pl
-                            <span class="highlight-badge">★ Flagship</span>
-                        </h3>
-                        <p style="color: var(--text-muted);">
-                            Październik 2022 — <strong style="color: var(--accent);">jako jedyny tester</strong>
-                            odpowiadałem za certyfikację <strong style="color: var(--accent);">TVN HD</strong>
-                            jako pierwszego kanału DAI w Polsce (grupa TVN była pierwszym podmiotem na
-                            polskim rynku wdrażającym tę technologię w telewizji linearnej). Następnie
-                            sukcesywnie uruchamiałem DAI na kolejnych kanałach Player.pl.
-                        </p>
-                        <div class="metrics">
-                            <span class="metric"><strong>1szy</strong> kanał DAI w Polsce</span>
-                            <span class="metric"><strong>+6</strong> kanałów własnych TVN</span>
-                            <span class="metric"><strong>+2</strong> kanały newsowe (TVN24, TVN24 BiS)</span>
-                            <span class="metric"><strong>~20</strong> kanałów FAST</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
                     <span class="timeline-date">2019 — OBECNIE</span>
                     <div class="timeline-item-content">
                         <h3>Player.pl i TVN24 — jakość platform VOD</h3>
-                        <p style="color: var(--text-muted);">
+                        <p>
                             Ponad <strong style="color: var(--accent);">7 lat</strong> ciągłych testów aplikacji
                             <strong style="color: var(--accent);">Player.pl i TVN24 GO</strong> na CTV, mobile i web.
                             Migracja platformy do <strong style="color: var(--accent);">AWS</strong>, automatyzacja
                             testów API (Postman/JS), analiza logów w Snowflake i Kibanie.
                             <strong style="color: var(--accent);">Setki wykrytych bugów</strong>
-                            i tysiące godzin testów na realnych urządzeniach.
+                            i tysiące godzin testów na realnych urządzeniach — m.in. błąd trackingu
+                            <code>complete</code> na WebOS (brak emisji po 75% VAST), który ujawniłem analizą
+                            Charles + Snowflake przed eskalacją do reklamodawców.
                         </p>
                     </div>
                 </div>
@@ -1074,22 +1185,17 @@
             </div>
         </section>
 
-        <section id="open" class="reveal">
+        <section id="contact" class="reveal">
             <div class="open-section">
-                <div class="tag">⟶ Status</div>
-                <h3>Otwarty na rozmowy o nowych rolach</h3>
+                <div class="tag" aria-hidden="true">⟶ Status</div>
+                <h3>Otwarty na rozmowy o nowe wyzwania</h3>
                 <p>
-                    Szukam wyzwań w obszarze <strong style="color: var(--accent);">AdTech, streaming,
-                        QA leadership</strong> oraz projektach, w których AI realnie przyspiesza pracę
-                    zespołów inżynierskich. Chętnie pogadam — nawet jeśli to luźna rozmowa o branży.
+                    Szukam wyzwań w obszarze <strong style="color: var(--accent);">Senior QA, QA Lead, AdTech,
+                        QA Automation i AI Tooling</strong> — streaming, leadership oraz projektów, w których AI
+                    realnie przyspiesza pracę zespołów inżynierskich. Chętnie pogadam — nawet jeśli to luźna
+                    rozmowa o branży.
                 </p>
-                <div class="roles">
-                    <span>Senior QA</span>
-                    <span>QA Lead</span>
-                    <span>AdTech Specialist</span>
-                    <span>QA Automation</span>
-                    <span>AI Tooling</span>
-                </div>
+                <a href="mailto:pawelgajger@gmail.com" class="cta-button" style="margin-top: 4px;">Napisz e-mail</a>
             </div>
         </section>
     </div>
@@ -1099,7 +1205,8 @@
         <p style="margin-top: 8px;">
             <a href="https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161" target="_blank">LinkedIn</a> ·
             <a href="mailto:pawelgajger@gmail.com">E-mail</a> ·
-            <a href="cv.html">CV</a>
+            <a href="cv.pdf">CV (PDF)</a> ·
+            <a href="cv.html">CV online</a>
         </p>
     </footer>
 
