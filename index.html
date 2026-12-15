@@ -425,8 +425,22 @@
             overflow: hidden;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 28px 36px;
-            align-items: center;
+            grid-template-areas:
+                "title title"
+                "main stats";
+            gap: 20px 36px;
+            align-items: start;
+        }
+
+        .spotlight-title {
+            grid-area: title;
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            padding-right: 10rem;
+            line-height: 1.2;
         }
 
         .spotlight::before {
@@ -446,16 +460,8 @@
         }
 
         .spotlight-main {
+            grid-area: main;
             min-width: 0;
-        }
-
-        .spotlight h3 {
-            font-size: 1.7rem;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 16px;
-            max-width: 90%;
         }
 
         .spotlight p {
@@ -905,19 +911,27 @@
 
             .spotlight {
                 grid-template-columns: 1fr;
+                grid-template-areas:
+                    "badge"
+                    "title"
+                    "main"
+                    "stats";
                 padding: 26px 22px;
                 gap: 24px;
             }
 
-            .spotlight h3 {
-                max-width: 100%;
-                font-size: 1.3rem;
+            .spotlight-title {
+                padding-right: 0;
+                font-size: 1.35rem;
+                line-height: 1.25;
             }
 
             .spotlight::before {
+                grid-area: badge;
                 position: static;
                 display: inline-block;
-                margin-bottom: 14px;
+                margin-bottom: 0;
+                justify-self: start;
             }
 
             .spotlight-stats {
@@ -1041,8 +1055,8 @@
 
         <div class="spotlight-wrap reveal">
             <div class="spotlight">
+                <h3 class="spotlight-title">AdTech &amp; Dynamic Ad Insertion</h3>
                 <div class="spotlight-main">
-                    <h3>AdTech & Dynamic Ad Insertion</h3>
                     <p>
                         Od kilku lat odpowiadam za jakość <strong>technologii reklamowych</strong>,
                         obejmującą walidację implementacji <strong>SDK reklamowych</strong>, wdrożeń
