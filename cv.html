@@ -4,20 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV — Paweł Gajger | Senior QA Engineer · AdTech & Streaming</title>
+    <title>CV — Paweł Gajger | Senior QA Engineer · AdTech &amp; Streaming</title>
     <meta name="description"
         content="CV Paweł Gajger — Senior QA Engineer, 10+ lat w QA, AdTech, DAI, Player.pl, HBO Max, TVN24+. Warszawa.">
     <link rel="canonical" href="https://pawelgajger.github.io/cv.html">
     <link rel="icon" href="https://pawelgajger.github.io/pawel.png" type="image/png">
     <meta property="og:title" content="CV — Paweł Gajger | Senior QA Engineer">
-    <meta property="og:description" content="Senior QA · AdTech & DAI · Streaming · CV PDF">
+    <meta property="og:description" content="Senior QA · AdTech &amp; DAI · Streaming · CV PDF">
     <meta property="og:image" content="https://pawelgajger.github.io/pawel.png">
     <meta property="og:url" content="https://pawelgajger.github.io/cv.html">
     <meta property="og:type" content="website">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var qLang = params.get('lang');
+            var saved = null;
+            try { saved = localStorage.getItem('pg_lang'); } catch (e) {}
+            var lang = (qLang === 'en' || qLang === 'pl') ? qLang : (saved === 'en' ? 'en' : 'pl');
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
 
     <style>
         :root,
@@ -53,6 +65,15 @@
             --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         }
 
+        [data-lang="pl"] .i18n-en,
+        html:not([data-lang="en"]) .i18n-en {
+            display: none !important;
+        }
+
+        [data-lang="en"] .i18n-pl {
+            display: none !important;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -86,7 +107,7 @@
         }
 
         .toolbar a,
-        .toolbar button {
+        .toolbar > .toolbar-group > button {
             font-family: var(--sans);
             font-size: 13px;
             font-weight: 600;
@@ -101,15 +122,50 @@
         }
 
         .toolbar a.primary,
-        .toolbar button.primary {
+        .toolbar > .toolbar-group > button.primary {
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
         }
 
         .toolbar a:hover,
-        .toolbar button:hover {
+        .toolbar > .toolbar-group > button:hover {
             opacity: 0.9;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--heading);
+        }
+
+        [data-lang="pl"] .lang-btn[data-set-lang="pl"],
+        html:not([data-lang="en"]) .lang-btn[data-set-lang="pl"],
+        [data-lang="en"] .lang-btn[data-set-lang="en"] {
+            background: var(--accent);
+            color: #fff;
         }
 
         /* —— A4 Page —— */
@@ -173,7 +229,7 @@
         }
 
         .contact-bar a,
-        .contact-bar span {
+        .contact-bar > span {
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -362,21 +418,27 @@
 
         .edu-item {
             display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .edu-head {
+            display: flex;
             justify-content: space-between;
             align-items: baseline;
             gap: 10px;
         }
 
-        .edu-main {
-            font-size: 8.5pt;
-            color: var(--text);
-            line-height: 1.38;
-        }
-
-        .edu-main strong {
+        .edu-head strong {
+            font-size: 8.6pt;
             color: var(--heading);
             font-weight: 600;
-            display: block;
+        }
+
+        .edu-degree {
+            font-size: 8.4pt;
+            color: var(--text);
+            line-height: 1.38;
         }
 
         .edu-date {
@@ -532,12 +594,25 @@
 
     <div class="toolbar">
         <div class="toolbar-group">
-            <a href="https://pawelgajger.github.io/">← Strona główna</a>
+            <a href="./" id="backHomeLink">
+                <span class="i18n-pl">← Strona główna</span>
+                <span class="i18n-en">← Homepage</span>
+            </a>
+            <div class="lang-switch" role="group" aria-label="Language switcher">
+                <button type="button" class="lang-btn" data-set-lang="pl">PL</button>
+                <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+            </div>
             <button type="button" id="themeToggle">Motyw: Ciemny</button>
         </div>
         <div class="toolbar-group">
-            <a href="cv.pdf" class="primary">⬇ Pobierz PDF</a>
-            <button type="button" onclick="window.print()">🖨 Drukuj / Zapisz PDF</button>
+            <a href="cv.pdf" download="Pawel_Gajger_CV_PL.pdf" class="primary" id="downloadPdfBtn">
+                <span class="i18n-pl">⬇ Pobierz PDF</span>
+                <span class="i18n-en">⬇ Download PDF</span>
+            </a>
+            <button type="button" onclick="window.print()">
+                <span class="i18n-pl">🖨 Drukuj / Zapisz PDF</span>
+                <span class="i18n-en">🖨 Print / Save PDF</span>
+            </button>
         </div>
     </div>
 
@@ -555,7 +630,8 @@
                     </a>
                     <span>
                         <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Warszawa, Polska
+                        <span class="i18n-pl">Warszawa, Polska</span>
+                        <span class="i18n-en">Warsaw, Poland</span>
                     </span>
                     <a href="https://pawelgajger.github.io/">
                         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -575,22 +651,37 @@
         <div class="cv-body">
             <aside class="side-col">
                 <section class="section">
-                    <h2 class="section-title">Narzędzia i Stack</h2>
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Narzędzia i Stack</span>
+                        <span class="i18n-en">Tools &amp; Stack</span>
+                    </h2>
                     <div class="side-group">
                         <div class="kv-item">
-                            <span class="kv-label">Dane i logi</span>
+                            <span class="kv-label">
+                                <span class="i18n-pl">Dane i logi</span>
+                                <span class="i18n-en">Data &amp; Logs</span>
+                            </span>
                             Snowflake, Kibana, OpenSearch
                         </div>
                         <div class="kv-item">
-                            <span class="kv-label">API i debugging</span>
+                            <span class="kv-label">
+                                <span class="i18n-pl">API i debugging</span>
+                                <span class="i18n-en">API &amp; Debugging</span>
+                            </span>
                             Postman (JS), Charles Proxy, Proxyman
                         </div>
                         <div class="kv-item">
-                            <span class="kv-label">AI i środowisko</span>
+                            <span class="kv-label">
+                                <span class="i18n-pl">AI i środowisko</span>
+                                <span class="i18n-en">AI &amp; IDE</span>
+                            </span>
                             Cursor, Claude, VS Code, Android Studio
                         </div>
                         <div class="kv-item">
-                            <span class="kv-label">Automatyzacja</span>
+                            <span class="kv-label">
+                                <span class="i18n-pl">Automatyzacja</span>
+                                <span class="i18n-en">Automation</span>
+                            </span>
                             JavaScript, Playwright, Python
                         </div>
                         <div class="kv-item">
@@ -601,7 +692,10 @@
                 </section>
 
                 <section class="section">
-                    <h2 class="section-title">Platformy</h2>
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Platformy</span>
+                        <span class="i18n-en">Platforms</span>
+                    </h2>
                     <div class="side-group">
                         <div class="kv-item">
                             <span class="kv-label">VOD / Streaming</span>
@@ -623,7 +717,10 @@
                 </section>
 
                 <section class="section">
-                    <h2 class="section-title">Certyfikaty</h2>
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Certyfikaty</span>
+                        <span class="i18n-en">Certifications</span>
+                    </h2>
                     <ul class="cert-list">
                         <li>
                             <strong>ISTQB Foundation Level</strong>
@@ -635,50 +732,84 @@
                         </li>
                         <li>
                             <strong>Google AI 3.0</strong>
-                            <span class="cert-meta">Umiejętności Jutra · 2026</span>
+                            <span class="cert-meta">
+                                <span class="i18n-pl">Umiejętności Jutra · 2026</span>
+                                <span class="i18n-en">Google · Skills of Tomorrow · 2026</span>
+                            </span>
                         </li>
                         <li>
                             <strong>Azure AI Fundamentals</strong>
                             <span class="cert-meta">Microsoft</span>
                         </li>
                         <li>
-                            <strong>Automatyzacja testów</strong>
+                            <strong>
+                                <span class="i18n-pl">Automatyzacja testów</span>
+                                <span class="i18n-en">Test Automation</span>
+                            </strong>
                             <span class="cert-meta">Coders Lab · Selenium</span>
                         </li>
                     </ul>
                 </section>
 
                 <section class="section">
-                    <h2 class="section-title">Języki</h2>
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Języki</span>
+                        <span class="i18n-en">Languages</span>
+                    </h2>
                     <ul class="lang-list">
-                        <li><strong>Polski</strong> <span class="lang-level">ojczysty</span></li>
-                        <li><strong>Angielski</strong> <span class="lang-level">B2+</span></li>
+                        <li>
+                            <strong><span class="i18n-pl">Polski</span><span class="i18n-en">Polish</span></strong>
+                            <span class="lang-level"><span class="i18n-pl">ojczysty</span><span class="i18n-en">Native</span></span>
+                        </li>
+                        <li>
+                            <strong><span class="i18n-pl">Angielski</span><span class="i18n-en">English</span></strong>
+                            <span class="lang-level">B2+</span>
+                        </li>
                     </ul>
                 </section>
             </aside>
 
             <main class="main-col">
                 <section class="section">
-                    <h2 class="section-title">Podsumowanie</h2>
-                    <p class="summary">
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Podsumowanie</span>
+                        <span class="i18n-en">Professional Summary</span>
+                    </h2>
+                    <p class="summary i18n-pl">
                         Senior QA Engineer z <strong>10+ lat doświadczenia</strong> w zapewnianiu jakości systemów IT, w tym
                         <strong>8 lat w TVN Warner Bros. Discovery</strong>. Specjalizuję się w <strong>AdTech</strong>,
                         technologii <strong>Dynamic Ad Insertion (DAI)</strong> oraz jakości aplikacji Smart TV, Mobile i Web
                         dla wiodących platform streamingowych (Player.pl, HBO Max, TVN24+). Łączę testy manualne i analizę
                         danych w systemach rozproszonych z automatyzacją wspieraną przez AI (Cursor, Claude).
                     </p>
+                    <p class="summary i18n-en">
+                        Senior QA Engineer with <strong>10+ years of experience</strong> ensuring the quality of IT systems,
+                        including <strong>8 years at TVN Warner Bros. Discovery</strong>. Specialized in <strong>AdTech</strong>,
+                        <strong>Dynamic Ad Insertion (DAI)</strong>, and Smart TV, Mobile, and Web application quality for
+                        major streaming platforms (Player.pl, HBO Max, TVN24+). I combine manual testing and distributed
+                        data diagnostics with AI-assisted automation (Cursor, Claude).
+                    </p>
                 </section>
 
                 <section class="section">
-                    <h2 class="section-title">Doświadczenie zawodowe</h2>
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Doświadczenie zawodowe</span>
+                        <span class="i18n-en">Work Experience</span>
+                    </h2>
                     <div class="job-list">
                         <div class="job">
                             <div class="job-head">
                                 <span class="job-title">Senior QA Engineer<span class="job-tag">AdTech &amp; DAI</span></span>
-                                <span class="job-date">03.2019 — obecnie</span>
+                                <span class="job-date">
+                                    <span class="i18n-pl">03.2019 — obecnie</span>
+                                    <span class="i18n-en">03.2019 — Present</span>
+                                </span>
                             </div>
-                            <p class="job-org">TVN | Warner Bros. Discovery · Warszawa</p>
-                            <ul class="bullets">
+                            <p class="job-org">
+                                <span class="i18n-pl">TVN | Warner Bros. Discovery · Warszawa</span>
+                                <span class="i18n-en">TVN | Warner Bros. Discovery · Warsaw</span>
+                            </p>
+                            <ul class="bullets i18n-pl">
                                 <li><strong>Pierwszy kanał DAI w Polsce (TVN HD, 10.2022):</strong> jako jedyny tester
                                     odpowiadałem za certyfikację wdrożenia; następnie skalowanie DAI w Player.pl do ~30 kanałów
                                     (kanały własne TVN, newsowe, FAST).</li>
@@ -691,6 +822,19 @@
                                     testy aplikacji Player na Apple TV wraz z automatyzacją weryfikacji oskryptowania
                                     (hity Gemius, PIX, analiza logów) oraz skrypty tworzone z pomocą Cursor i Claude.</li>
                             </ul>
+                            <ul class="bullets i18n-en">
+                                <li><strong>First DAI channel in Poland (TVN HD, 10.2022):</strong> sole QA engineer
+                                    responsible for certifying the initial launch; subsequently scaled DAI on Player.pl to
+                                    ~30 linear channels (flagship TVN, news, and FAST channels).</li>
+                                <li><strong>External partner DAI integrations:</strong> end-to-end validation of ad stitching,
+                                    requests, event tracking, and reporting (Snowflake, Kibana) — WP Pilot (live, 02.2025)
+                                    and ongoing rollouts with Play, Canal+, and Orange.</li>
+                                <li><strong>VOD platforms &amp; MAX launch (2024):</strong> validation of Ad SDKs, VAST/VMAP
+                                    compliance, and app quality across Smart TV, mobile, and web (Player.pl, HBO Max, TVN24+).</li>
+                                <li><strong>Automation &amp; AI-Assisted QA:</strong> API test automation (Postman/JS),
+                                    Player Apple TV app testing with automated tracking verification (Gemius, PIX hits,
+                                    log analysis), and QA tooling built with Cursor and Claude.</li>
+                            </ul>
                         </div>
 
                         <div class="job">
@@ -698,43 +842,75 @@
                                 <span class="job-title">Software Tester</span>
                                 <span class="job-date">11.2017 — 02.2019</span>
                             </div>
-                            <p class="job-org">Polkomtel · Warszawa</p>
-                            <ul class="bullets">
+                            <p class="job-org">
+                                <span class="i18n-pl">Polkomtel · Warszawa</span>
+                                <span class="i18n-en">Polkomtel · Warsaw</span>
+                            </p>
+                            <ul class="bullets i18n-pl">
                                 <li>Testy E2E systemów sprzedaży i obsługi klienta (CRM, CMS) oraz integracji billingowych.</li>
                                 <li>Udział we wdrożeniu systemu Wyrocznia 2.0 we współpracy z dostawcą zewnętrznym (Huawei).</li>
+                            </ul>
+                            <ul class="bullets i18n-en">
+                                <li>End-to-end testing of telecom sales and customer care systems (CRM, CMS) and billing integrations.</li>
+                                <li>Participated in the rollout of the Wyrocznia 2.0 platform in collaboration with an external vendor (Huawei).</li>
                             </ul>
                         </div>
 
                         <div class="job">
                             <div class="job-head">
-                                <span class="job-title">Biznes Tester / Customer Care</span>
+                                <span class="job-title">
+                                    <span class="i18n-pl">Biznes Tester / Customer Care</span>
+                                    <span class="i18n-en">Business Tester / Customer Care</span>
+                                </span>
                                 <span class="job-date">06.2013 — 10.2017</span>
                             </div>
-                            <p class="job-org">Cyfrowy Polsat · Warszawa</p>
-                            <ul class="bullets">
+                            <p class="job-org">
+                                <span class="i18n-pl">Cyfrowy Polsat · Warszawa</span>
+                                <span class="i18n-en">Cyfrowy Polsat · Warsaw</span>
+                            </p>
+                            <ul class="bullets i18n-pl">
                                 <li>Testy akceptacyjne (UAT) systemów CRM i rozliczeń klientów (billing).</li>
                                 <li>Rola łącznika biznes–IT: doprecyzowanie wymagań oraz walidacja zmian produkcyjnych.</li>
+                            </ul>
+                            <ul class="bullets i18n-en">
+                                <li>User Acceptance Testing (UAT) of CRM and customer billing systems.</li>
+                                <li>Acted as a business–IT liaison: refining requirements and validating production releases.</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
                 <section class="section">
-                    <h2 class="section-title">Edukacja</h2>
+                    <h2 class="section-title">
+                        <span class="i18n-pl">Edukacja</span>
+                        <span class="i18n-en">Education</span>
+                    </h2>
                     <div class="edu-list">
                         <div class="edu-item">
-                            <div class="edu-main">
-                                <strong>Uniwersytet WSB Merito, Warszawa</strong>
-                                Studia podyplomowe: Analiza Danych – Data Science z elementami AI
+                            <div class="edu-head">
+                                <strong>
+                                    <span class="i18n-pl">Uniwersytet WSB Merito, Warszawa</span>
+                                    <span class="i18n-en">WSB Merito University, Warsaw</span>
+                                </strong>
+                                <span class="edu-date">05.2025 — 07.2026</span>
                             </div>
-                            <span class="edu-date">05.2025 — 07.2026</span>
+                            <div class="edu-degree">
+                                <span class="i18n-pl">Studia podyplomowe: Analiza Danych – Data Science z elementami AI</span>
+                                <span class="i18n-en">Postgraduate Degree: Data Analysis – Data Science with Elements of AI</span>
+                            </div>
                         </div>
                         <div class="edu-item">
-                            <div class="edu-main">
-                                <strong>Uczelnia Techniczno-Handlowa, Warszawa</strong>
-                                Magister: Zarządzanie projektami
+                            <div class="edu-head">
+                                <strong>
+                                    <span class="i18n-pl">Uczelnia Techniczno-Handlowa, Warszawa</span>
+                                    <span class="i18n-en">Helena Chodkowska University of Technology and Economics, Warsaw</span>
+                                </strong>
+                                <span class="edu-date">2005 — 2010</span>
                             </div>
-                            <span class="edu-date">2005 — 2010</span>
+                            <div class="edu-degree">
+                                <span class="i18n-pl">Magister: Zarządzanie projektami</span>
+                                <span class="i18n-en">Master's Degree (MSc): Project Management</span>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -742,31 +918,79 @@
         </div>
 
         <footer class="cv-footer">
-            Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO).
+            <span class="i18n-pl">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO).</span>
+            <span class="i18n-en">I hereby consent to the processing of my personal data for the purposes necessary to carry out the recruitment process in accordance with Regulation (EU) 2016/679 of the European Parliament and of the Council (GDPR).</span>
         </footer>
     </article>
 
     <script>
         (function () {
-            const params = new URLSearchParams(window.location.search);
-            const initial = params.get('theme') === 'dark' ? 'dark' : 'light';
-            const btn = document.getElementById('themeToggle');
+            var params = new URLSearchParams(window.location.search);
+            var initialTheme = params.get('theme') === 'dark' ? 'dark' : 'light';
+            var themeBtn = document.getElementById('themeToggle');
+            var pdfBtn = document.getElementById('downloadPdfBtn');
+            var backBtn = document.getElementById('backHomeLink');
 
-            function applyTheme(theme) {
-                document.body.setAttribute('data-theme', theme);
-                if (btn) {
-                    btn.textContent = theme === 'dark' ? 'Motyw: Jasny' : 'Motyw: Ciemny';
+            function currentLang() {
+                return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'pl';
+            }
+
+            function updateThemeBtnLabel() {
+                if (!themeBtn) return;
+                var isDark = document.body.getAttribute('data-theme') === 'dark';
+                var isEn = currentLang() === 'en';
+                if (isEn) {
+                    themeBtn.textContent = isDark ? 'Theme: Light' : 'Theme: Dark';
+                } else {
+                    themeBtn.textContent = isDark ? 'Motyw: Jasny' : 'Motyw: Ciemny';
                 }
             }
 
-            applyTheme(initial);
+            function applyTheme(theme) {
+                document.body.setAttribute('data-theme', theme);
+                updateThemeBtnLabel();
+            }
 
-            if (btn) {
-                btn.addEventListener('click', function () {
-                    const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                    applyTheme(next);
+            function applyLang(lang) {
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.lang = lang;
+                try { localStorage.setItem('pg_lang', lang); } catch (e) {}
+
+                if (pdfBtn) {
+                    pdfBtn.setAttribute('href', lang === 'en' ? 'cv-en.pdf' : 'cv.pdf');
+                    pdfBtn.setAttribute('download', lang === 'en' ? 'Pawel_Gajger_CV_EN.pdf' : 'Pawel_Gajger_CV_PL.pdf');
+                }
+                if (backBtn) {
+                    backBtn.setAttribute('href', lang === 'en' ? './?lang=en' : './');
+                }
+                updateThemeBtnLabel();
+            }
+
+            applyTheme(initialTheme);
+            applyLang(currentLang());
+
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function () {
+                    var nextTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    applyTheme(nextTheme);
                 });
             }
+
+            document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var nextLang = btn.getAttribute('data-set-lang') === 'en' ? 'en' : 'pl';
+                    applyLang(nextLang);
+                    if (window.history && window.history.replaceState) {
+                        var url = new URL(window.location.href);
+                        if (nextLang === 'en') {
+                            url.searchParams.set('lang', 'en');
+                        } else {
+                            url.searchParams.delete('lang');
+                        }
+                        window.history.replaceState({}, '', url.toString());
+                    }
+                });
+            });
         })();
     </script>
 

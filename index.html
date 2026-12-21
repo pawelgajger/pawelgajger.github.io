@@ -61,6 +61,17 @@
         gtag('js', new Date());
         gtag('config', 'G-3X66L6RDGR');
     </script>
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var qLang = params.get('lang');
+            var saved = null;
+            try { saved = localStorage.getItem('pg_lang'); } catch (e) {}
+            var lang = (qLang === 'en' || qLang === 'pl') ? qLang : (saved === 'en' ? 'en' : 'pl');
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang;
+        })();
+    </script>
 
     <style>
         :root {
@@ -161,8 +172,59 @@
             color: var(--accent);
         }
 
-        .site-nav .nav-linkedin {
+        [data-lang="pl"] .i18n-en,
+        html:not([data-lang="en"]) .i18n-en {
+            display: none !important;
+        }
+
+        [data-lang="en"] .i18n-pl {
+            display: none !important;
+        }
+
+        .site-nav .nav-linkedin,
+        .site-nav .nav-cv {
             color: var(--accent);
+        }
+
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            padding: 3px 9px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: #fff;
+        }
+
+        [data-lang="pl"] .lang-btn[data-set-lang="pl"],
+        html:not([data-lang="en"]) .lang-btn[data-set-lang="pl"],
+        [data-lang="en"] .lang-btn[data-set-lang="en"] {
+            background: var(--accent-gradient);
+            color: #fff;
         }
 
         .status-bar .brand {
@@ -327,9 +389,7 @@
         @media (min-width: 769px) {
 
             .hero-text>p,
-            .spotlight-main>p,
             .timeline-item-content>p,
-            .how-card>p,
             .open-section>p {
                 text-align: justify;
                 hyphens: auto;
@@ -457,6 +517,10 @@
             border-radius: 20px;
             background: rgba(15, 23, 42, 0.6);
             z-index: 2;
+        }
+
+        [data-lang="en"] .spotlight::before {
+            content: 'SPECIALIZATION #1';
         }
 
         .spotlight-main {
@@ -703,7 +767,7 @@
         }
 
         .open-section::before {
-            content: 'AVAILABLE';
+            content: 'DOSTĘPNY';
             position: absolute;
             top: 18px;
             right: 22px;
@@ -715,6 +779,10 @@
             padding: 4px 10px;
             border-radius: 4px;
             background: rgba(15, 23, 42, 0.6);
+        }
+
+        [data-lang="en"] .open-section::before {
+            content: 'AVAILABLE';
         }
 
         .open-section .tag {
@@ -1009,15 +1077,26 @@
     <div class="status-bar">
         <div class="container">
             <div class="brand"><strong>PG</strong> · Senior QA Engineer</div>
-            <nav class="site-nav" aria-label="Nawigacja główna">
-                <a href="#about">Jak pracuję</a>
-                <a href="#skills">Kompetencje</a>
-                <a href="#experience">Projekty</a>
-                <a href="#contact">Kontakt</a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#about"><span class="i18n-pl">Jak pracuję</span><span class="i18n-en">How I Work</span></a>
+                <a href="#skills"><span class="i18n-pl">Kompetencje</span><span class="i18n-en">Skills</span></a>
+                <a href="#experience"><span class="i18n-pl">Projekty</span><span class="i18n-en">Projects</span></a>
+                <a href="#contact"><span class="i18n-pl">Kontakt</span><span class="i18n-en">Contact</span></a>
+                <a href="cv.html" class="nav-cv js-cv-link">CV</a>
                 <a href="https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161/" class="nav-linkedin" target="_blank"
                     rel="noopener noreferrer">LinkedIn</a>
             </nav>
-            <div class="availability"><span class="dot" aria-hidden="true"></span> Otwarty na nowe wyzwania</div>
+            <div class="status-right">
+                <div class="availability">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span class="i18n-pl">Otwarty na nowe wyzwania</span>
+                    <span class="i18n-en">Open to new opportunities</span>
+                </div>
+                <div class="lang-switch" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn" data-set-lang="pl">PL</button>
+                    <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1029,11 +1108,12 @@
                 <div class="hero-role">
                     <span>Senior QA Engineer</span>
                     <span class="sep">/</span>
-                    <span>AdTech & DAI Specialist</span>
+                    <span>AdTech &amp; DAI Specialist</span>
                     <span class="sep">/</span>
-                    <span>Warszawa, PL</span>
+                    <span class="i18n-pl">Warszawa, PL</span>
+                    <span class="i18n-en">Warsaw, PL</span>
                 </div>
-                <p>
+                <p class="i18n-pl">
                     Senior QA Engineer z <strong style="color: var(--accent);">10+ lat doświadczenia w QA</strong>
                     w zapewnianiu jakości systemów i aplikacji IT, w tym od
                     <strong style="color: var(--accent);">8 lat</strong> w TVN Warner Bros.
@@ -1043,8 +1123,25 @@
                     platformach Smart TV, Mobile i Web, rozwijanych dla największych platform streamingowych,
                     takich jak Player, HBO Max i TVN24+.
                 </p>
+                <p class="i18n-en">
+                    Senior QA Engineer with <strong style="color: var(--accent);">10+ years of QA experience</strong>
+                    ensuring the quality of complex IT systems and applications, including
+                    <strong style="color: var(--accent);">8 years</strong> at TVN Warner Bros.
+                    Discovery. I specialize in testing
+                    <strong style="color: var(--accent);">AdTech</strong> solutions,
+                    <strong style="color: var(--accent);">Dynamic Ad Insertion (DAI)</strong> technology, and
+                    Smart TV, Mobile, and Web applications built for leading streaming platforms such as
+                    Player, HBO Max, and TVN24+.
+                </p>
                 <div class="cta-group">
-                    <a href="#contact" class="cta-button">Skontaktuj się</a>
+                    <a href="#contact" class="cta-button">
+                        <span class="i18n-pl">Skontaktuj się</span>
+                        <span class="i18n-en">Get in touch</span>
+                    </a>
+                    <a href="cv.pdf" download="Pawel_Gajger_CV_PL.pdf" class="cta-button secondary js-cv-pdf">
+                        <span class="i18n-pl">⬇ Pobierz CV</span>
+                        <span class="i18n-en">⬇ Download CV</span>
+                    </a>
                 </div>
             </div>
 
@@ -1057,34 +1154,60 @@
             <div class="spotlight">
                 <h3 class="spotlight-title">AdTech &amp; Dynamic Ad Insertion</h3>
                 <div class="spotlight-main">
-                    <p>
-                        Od kilku lat odpowiadam za jakość <strong>technologii reklamowych</strong>,
-                        obejmującą walidację implementacji <strong>SDK reklamowych</strong>, wdrożeń
-                        <strong>DAI</strong> oraz zgodności integracji ze standardami <strong>VAST/VMAP</strong>.
-                        Zajmuję się analizą emisji reklam, weryfikacją trackingu, spójności eventów i
-                        poprawności raportowania danych z wykorzystaniem m.in. Snowflake i Kibana.
-                    </p>
-                    <p>
-                        Prowadzę również integracje technologii DAI z partnerami zewnętrznymi, takimi jak
-                        <strong>WP, Play i Canal+</strong>, odpowiadając za kompleksowe testy end-to-end
-                        przepływu reklam — od integracji i walidacji requestów, przez analizę komunikacji
-                        między systemami, aż po weryfikację emisji i raportowania. Łączę testowanie
-                        funkcjonalne z analizą techniczną, diagnostyką problemów i weryfikacją przepływu
-                        danych w złożonych środowiskach systemowych.
-                    </p>
+                    <div class="i18n-pl">
+                        <p>
+                            Od kilku lat odpowiadam za jakość <strong>technologii reklamowych</strong>,
+                            obejmującą walidację implementacji <strong>SDK reklamowych</strong>, wdrożeń
+                            <strong>DAI</strong> oraz zgodności integracji ze standardami <strong>VAST/VMAP</strong>.
+                            Zajmuję się analizą emisji reklam, weryfikacją trackingu, spójności eventów i
+                            poprawności raportowania danych z wykorzystaniem m.in. Snowflake i Kibana.
+                        </p>
+                        <p>
+                            Prowadzę również integracje technologii DAI z partnerami zewnętrznymi, takimi jak
+                            <strong>WP, Play i Canal+</strong>, odpowiadając za kompleksowe testy end-to-end
+                            przepływu reklam — od integracji i walidacji requestów, przez analizę komunikacji
+                            między systemami, aż po weryfikację emisji i raportowania. Łączę testowanie
+                            funkcjonalne z analizą techniczną, diagnostyką problemów i weryfikacją przepływu
+                            danych w złożonych środowiskach systemowych.
+                        </p>
+                    </div>
+                    <div class="i18n-en">
+                        <p>
+                            For several years, I have been responsible for the quality of <strong>advertising technologies</strong>,
+                            covering validation of <strong>Ad SDK</strong> implementations, <strong>DAI</strong> rollouts,
+                            and compliance with <strong>VAST/VMAP</strong> standards. I analyze ad delivery, verify tracking
+                            and event consistency, and validate data reporting accuracy using Snowflake and Kibana.
+                        </p>
+                        <p>
+                            I also lead DAI integrations with external partners such as
+                            <strong>WP, Play, and Canal+</strong>, owning end-to-end ad flow testing — from request
+                            validation and cross-system communication analysis to ad playback and reporting verification.
+                            I combine functional testing with deep technical diagnostics and data flow validation across
+                            distributed environments.
+                        </p>
+                    </div>
                 </div>
                 <div class="spotlight-stats">
                     <div class="stat">
                         <div class="num">10+</div>
-                        <div class="label">Lat w QA</div>
+                        <div class="label">
+                            <span class="i18n-pl">Lat w QA</span>
+                            <span class="i18n-en">Years in QA</span>
+                        </div>
                     </div>
                     <div class="stat">
                         <div class="num">8</div>
-                        <div class="label">Lat w TVN<br>Warner Bros. Discovery</div>
+                        <div class="label">
+                            <span class="i18n-pl">Lat w TVN<br>Warner Bros. Discovery</span>
+                            <span class="i18n-en">Years at TVN<br>Warner Bros. Discovery</span>
+                        </div>
                     </div>
                     <div class="stat">
                         <div class="num">3</div>
-                        <div class="label">Platformy<br>Player.pl · HBO Max · TVN24+</div>
+                        <div class="label">
+                            <span class="i18n-pl">Platformy<br>Player.pl · HBO Max · TVN24+</span>
+                            <span class="i18n-en">Platforms<br>Player.pl · HBO Max · TVN24+</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1093,38 +1216,68 @@
         <section id="about" class="reveal">
             <div class="section-head">
                 <span class="num">01</span>
-                <h2>Jak pracuję</h2>
+                <h2>
+                    <span class="i18n-pl">Jak pracuję</span>
+                    <span class="i18n-en">How I Work</span>
+                </h2>
             </div>
             <div class="how-grid">
                 <div class="how-card">
                     <span class="marker">→ 01</span>
-                    <h3>Analizuję przyczynę, nie tylko objawy</h3>
-                    <p>
+                    <h3>
+                        <span class="i18n-pl">Analizuję przyczynę, nie tylko objawy</span>
+                        <span class="i18n-en">Root causes, not just symptoms</span>
+                    </h3>
+                    <p class="i18n-pl">
                         W złożonych systemach IT samo odtworzenie błędu to często dopiero początek.
                         Analizuję logi, requesty, eventy i przepływ danych między systemami, aby
                         zidentyfikować źródło problemu. Korzystam m.in. z Snowflake, Kibana, OpenSearch, Charles Proxy i Proxyman.
                         <em style="color: #c9d4e6;">Przykład: wykrycie niespójności w eventach reklamowych poprzez analizę danych w Snowflake, zanim problem wpłynie na raportowanie.</em>
                     </p>
+                    <p class="i18n-en">
+                        In distributed IT systems, reproducing a bug is often just the beginning.
+                        I analyze logs, network requests, tracking events, and cross-system data flows to
+                        pinpoint the root cause using Snowflake, Kibana, OpenSearch, Charles Proxy, and Proxyman.
+                        <em style="color: #c9d4e6;">Example: catching ad event discrepancies in Snowflake before they impact advertiser reporting.</em>
+                    </p>
                 </div>
                 <div class="how-card">
                     <span class="marker">→ 02</span>
-                    <h3>Testuję z perspektywy ryzyka i całego ekosystemu</h3>
-                    <p>
+                    <h3>
+                        <span class="i18n-pl">Testuję z perspektywy ryzyka i całego ekosystemu</span>
+                        <span class="i18n-en">Risk-based &amp; ecosystem-wide perspective</span>
+                    </h3>
+                    <p class="i18n-pl">
                         Nie ograniczam testów do pojedynczych funkcjonalności. Uwzględniam zależności między
                         systemami, integracje zewnętrzne oraz specyfikę platform i urządzeń. Priorytetyzuję
                         obszary, w których błąd może mieć największy wpływ na użytkowników, emisję reklam lub
                         poprawność danych.
                         <em style="color: #c9d4e6;">Przykład: testy end-to-end wdrożenia DAI obejmujące integrację, emisję reklam, tracking i raportowanie na różnych platformach.</em>
                     </p>
+                    <p class="i18n-en">
+                        I look beyond isolated features, factoring in cross-system dependencies, third-party
+                        integrations, and device-specific behavior. I prioritize areas where defects carry the
+                        highest impact on viewers, ad monetization, or data integrity.
+                        <em style="color: #c9d4e6;">Example: end-to-end DAI validation covering integration, ad stitching, tracking, and reporting across CTV and mobile platforms.</em>
+                    </p>
                 </div>
                 <div class="how-card">
                     <span class="marker">→ 03</span>
-                    <h3>AI jako narzędzie inżynierskie</h3>
-                    <p>
+                    <h3>
+                        <span class="i18n-pl">AI jako narzędzie inżynierskie</span>
+                        <span class="i18n-en">AI as an engineering multiplier</span>
+                    </h3>
+                    <p class="i18n-pl">
                         Wykorzystuję Cursor i Claude w codziennej pracy QA do tworzenia skryptów i
                         automatyzacji (JavaScript, Playwright, Python).
                         Łączę doświadczenie testerskie z AI, aby szybciej przechodzić od pomysłu do działającego narzędzia.
                         <em style="color: #c9d4e6;">Przykład: automatyzacja weryfikacji oskryptowania (hity Gemius, PIX) oraz analizy logów w aplikacji Player na Apple TV.</em>
+                    </p>
+                    <p class="i18n-en">
+                        I use Cursor and Claude daily in my QA workflow to build scripts and test automation
+                        (JavaScript, Playwright, Python). Combining QA domain expertise with AI lets me move
+                        rapidly from an idea to a working engineering tool.
+                        <em style="color: #c9d4e6;">Example: automating tracking validation (Gemius, PIX hits) and application log analysis for Player on Apple TV.</em>
                     </p>
                 </div>
             </div>
@@ -1133,43 +1286,73 @@
         <section id="skills" class="reveal">
             <div class="section-head">
                 <span class="num">02</span>
-                <h2>Kompetencje</h2>
+                <h2>
+                    <span class="i18n-pl">Kompetencje</span>
+                    <span class="i18n-en">Skills &amp; Stack</span>
+                </h2>
             </div>
             <div class="skills-grid">
 
                 <div class="skill-card">
                     <span class="card-tag">⟶ Core</span>
-                    <h3>QA & Streaming</h3>
-                    <ul class="skill-list">
+                    <h3>QA &amp; Streaming</h3>
+                    <ul class="skill-list i18n-pl">
                         <li>Platformy VOD/OTT: <strong>Player.pl, HBO Max, TVN24+</strong></li>
                         <li>Specjalizacja: <strong>AdTech SDK, DAI, VAST/VMAP</strong></li>
                         <li>SmartTV: Tizen, WebOS, AndroidTV, tvOS, FireTV</li>
-                        <li>Mobile: Android, iOS (real & SauceLabs), PWA</li>
+                        <li>Mobile: Android, iOS (real &amp; SauceLabs), PWA</li>
                         <li>Integracje DAI z partnerami zewnętrznymi (<strong>WP, Play, Canal+</strong>)</li>
+                    </ul>
+                    <ul class="skill-list i18n-en">
+                        <li>VOD/OTT platforms: <strong>Player.pl, HBO Max, TVN24+</strong></li>
+                        <li>Core focus: <strong>AdTech SDK, DAI, VAST/VMAP</strong></li>
+                        <li>Smart TV: Tizen, WebOS, Android TV, tvOS, Fire TV</li>
+                        <li>Mobile: Android, iOS (real devices &amp; SauceLabs), PWA</li>
+                        <li>External partner DAI integrations (<strong>WP, Play, Canal+</strong>)</li>
                     </ul>
                 </div>
 
                 <div class="skill-card">
                     <span class="card-tag">⟶ Tech Stack</span>
-                    <h3>Narzędzia & Tools</h3>
-                    <ul class="skill-list">
+                    <h3>
+                        <span class="i18n-pl">Narzędzia i diagnostyka</span>
+                        <span class="i18n-en">Tools &amp; Diagnostics</span>
+                    </h3>
+                    <ul class="skill-list i18n-pl">
                         <li>Dane: <strong>Snowflake, Kibana, OpenSearch</strong></li>
                         <li>API &amp; automation: <strong>Postman</strong> (JS), kontrakty i integracje</li>
                         <li>Debug: <strong>Charles Proxy, Proxyman</strong> · CTV: automatyzacja <strong>Apple TV</strong> (hity Gemius, PIX + logi)</li>
                         <li>Workflow: <strong>Jira, Confluence</strong></li>
                         <li>AI &amp; IDE: <strong>Cursor, Claude</strong>, Android Studio, VS Code</li>
                     </ul>
+                    <ul class="skill-list i18n-en">
+                        <li>Data &amp; logs: <strong>Snowflake, Kibana, OpenSearch</strong></li>
+                        <li>API &amp; automation: <strong>Postman</strong> (JS), contract &amp; integration tests</li>
+                        <li>Debug: <strong>Charles Proxy, Proxyman</strong> · CTV: <strong>Apple TV</strong> automation (Gemius, PIX hits &amp; logs)</li>
+                        <li>Workflow: <strong>Jira, Confluence</strong></li>
+                        <li>AI &amp; IDE: <strong>Cursor, Claude</strong>, Android Studio, VS Code</li>
+                    </ul>
                 </div>
 
                 <div class="skill-card">
-                    <span class="card-tag">⟶ AI & Automation</span>
-                    <h3>AI w warsztacie QA</h3>
-                    <ul class="skill-list">
+                    <span class="card-tag">⟶ AI &amp; Automation</span>
+                    <h3>
+                        <span class="i18n-pl">AI w warsztacie QA</span>
+                        <span class="i18n-en">AI-Assisted QA</span>
+                    </h3>
+                    <ul class="skill-list i18n-pl">
                         <li><strong>Cursor &amp; Claude</strong> — główne narzędzia AI (skrypty, automatyzacja)</li>
                         <li><strong>Automatyzacja:</strong> JavaScript, Playwright, Python</li>
                         <li>AI-assisted testing, analiza logów i trackingu</li>
                         <li>Studia podyplomowe: <strong>Data Science z elementami AI</strong> (WSB Merito)</li>
                         <li>Cert.: ISTQB (2019), Cisco JS (2025), Azure AI, Google AI 3.0</li>
+                    </ul>
+                    <ul class="skill-list i18n-en">
+                        <li><strong>Cursor &amp; Claude</strong> — daily AI tools (scripting &amp; automation)</li>
+                        <li><strong>Automation:</strong> JavaScript, Playwright, Python</li>
+                        <li>AI-assisted testing, log analysis &amp; tracking verification</li>
+                        <li>Postgraduate studies: <strong>Data Science &amp; AI</strong> (WSB Merito)</li>
+                        <li>Certs: ISTQB (2019), Cisco JS (2025), Azure AI, Google AI 3.0</li>
                     </ul>
                 </div>
 
@@ -1179,7 +1362,10 @@
         <section id="experience" class="reveal">
             <div class="section-head">
                 <span class="num">03</span>
-                <h2>Wybrane Projekty</h2>
+                <h2>
+                    <span class="i18n-pl">Wybrane Projekty</span>
+                    <span class="i18n-en">Selected Projects</span>
+                </h2>
             </div>
             <div class="timeline">
 
@@ -1187,31 +1373,52 @@
                     <span class="timeline-date">2022 — 2024</span>
                     <div class="timeline-item-content">
                         <h3>
-                            Skalowanie DAI w Player.pl
+                            <span class="i18n-pl">Skalowanie DAI w Player.pl</span>
+                            <span class="i18n-en">Scaling DAI on Player.pl</span>
                             <span class="highlight-badge" aria-hidden="true">★ Flagship</span>
                         </h3>
-                        <p>
+                        <p class="i18n-pl">
                             Październik 2022 — <strong style="color: var(--accent);">jako jedyny tester</strong>
                             odpowiadałem za certyfikację <strong style="color: var(--accent);">TVN HD</strong>
                             jako pierwszego kanału DAI w Polsce (grupa TVN była pierwszym podmiotem na
                             polskim rynku wdrażającym tę technologię w telewizji linearnej). Następnie
                             sukcesywnie uruchamiałem DAI na kolejnych kanałach Player.pl.
                         </p>
-                        <div class="metrics">
+                        <p class="i18n-en">
+                            October 2022 — <strong style="color: var(--accent);">as the sole QA engineer</strong>,
+                            I was responsible for certifying <strong style="color: var(--accent);">TVN HD</strong>
+                            as the very first DAI linear TV channel in Poland (making TVN Group the pioneer of
+                            Dynamic Ad Insertion on the Polish market). I subsequently rolled out and validated
+                            DAI across additional live channels on Player.pl.
+                        </p>
+                        <div class="metrics i18n-pl">
                             <span class="metric"><strong>1.</strong> kanał DAI w Polsce</span>
                             <span class="metric"><strong>+6</strong> kanałów własnych TVN</span>
                             <span class="metric"><strong>+2</strong> kanały newsowe (TVN24, TVN24 BiS)</span>
                             <span class="metric"><strong>~20</strong> kanałów FAST</span>
                             <span class="metric"><strong>~30</strong> kanałów DAI łącznie</span>
                         </div>
+                        <div class="metrics i18n-en">
+                            <span class="metric"><strong>1st</strong> DAI channel in Poland</span>
+                            <span class="metric"><strong>+6</strong> TVN flagship channels</span>
+                            <span class="metric"><strong>+2</strong> news channels (TVN24, TVN24 BiS)</span>
+                            <span class="metric"><strong>~20</strong> FAST channels</span>
+                            <span class="metric"><strong>~30</strong> DAI channels total</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="timeline-item">
-                    <span class="timeline-date">2024 — OBECNIE</span>
+                    <span class="timeline-date">
+                        <span class="i18n-pl">2024 — OBECNIE</span>
+                        <span class="i18n-en">2024 — PRESENT</span>
+                    </span>
                     <div class="timeline-item-content">
-                        <h3>DAI z operatorami zewnętrznymi</h3>
-                        <p>
+                        <h3>
+                            <span class="i18n-pl">DAI z operatorami zewnętrznymi</span>
+                            <span class="i18n-en">DAI with External Operators</span>
+                        </h3>
+                        <p class="i18n-pl">
                             Rozszerzenie technologii <strong style="color: var(--accent);">Dynamic Ad Insertion</strong>
                             poza własne platformy. Luty 2025 — kanały TVN jako
                             <strong style="color: var(--accent);">pierwsze w PL udostępniły DAI zewnętrznemu
@@ -1223,9 +1430,21 @@
                             udostępniane w jego aplikacji — stąd różnica między <em>1 operatorem live</em> a
                             <em>~30 kanałami</em> na Player.pl.
                         </p>
-                        <div class="metrics">
+                        <p class="i18n-en">
+                            Expanding <strong style="color: var(--accent);">Dynamic Ad Insertion</strong> beyond
+                            in-house platforms. February 2025 — TVN channels became the
+                            <strong style="color: var(--accent);">first in Poland to deliver DAI through an external
+                                OTT/TV operator</strong> (WP Pilot). Further integrations underway with
+                            <strong style="color: var(--accent);">Play (P4), Canal+, and Orange</strong> — covering
+                            both TVN Group channels and operators' own linear channels.
+                        </p>
+                        <div class="metrics i18n-pl">
                             <span class="metric"><strong>1</strong> operator live (WP Pilot)</span>
                             <span class="metric"><strong>3</strong> w trakcie (Play, C+, Orange)</span>
+                        </div>
+                        <div class="metrics i18n-en">
+                            <span class="metric"><strong>1</strong> operator live (WP Pilot)</span>
+                            <span class="metric"><strong>3</strong> in progress (Play, C+, Orange)</span>
                         </div>
                     </div>
                 </div>
@@ -1233,21 +1452,36 @@
                 <div class="timeline-item">
                     <span class="timeline-date">2024</span>
                     <div class="timeline-item-content">
-                        <h3>Launch serwisu MAX w Polsce</h3>
-                        <p>
+                        <h3>
+                            <span class="i18n-pl">Launch serwisu MAX w Polsce</span>
+                            <span class="i18n-en">MAX Launch in Poland</span>
+                        </h3>
+                        <p class="i18n-pl">
                             Pełne testy <strong style="color: var(--accent);">AdTech</strong> aplikacji MAX
                             przed go-live (2024). Kompleksowa walidacja przepływu reklam, kompatybilności
                             <strong style="color: var(--accent);">SmartTV (Tizen, WebOS, AndroidTV)</strong>
                             oraz urządzeń mobilnych przed migracją milionów użytkowników z HBO Max.
                         </p>
+                        <p class="i18n-en">
+                            Comprehensive <strong style="color: var(--accent);">AdTech QA</strong> for the MAX
+                            streaming platform ahead of its 2024 Polish launch. End-to-end validation of ad delivery,
+                            tracking, and compatibility across <strong style="color: var(--accent);">Smart TV (Tizen, WebOS, Android TV)</strong>
+                            and mobile devices prior to migrating millions of users from HBO Max.
+                        </p>
                     </div>
                 </div>
 
                 <div class="timeline-item">
-                    <span class="timeline-date">2019 — OBECNIE</span>
+                    <span class="timeline-date">
+                        <span class="i18n-pl">2019 — OBECNIE</span>
+                        <span class="i18n-en">2019 — PRESENT</span>
+                    </span>
                     <div class="timeline-item-content">
-                        <h3>Player.pl i TVN24+ — jakość platform VOD</h3>
-                        <p>
+                        <h3>
+                            <span class="i18n-pl">Player.pl i TVN24+ — jakość platform VOD</span>
+                            <span class="i18n-en">Player.pl &amp; TVN24+ — VOD Platform Quality</span>
+                        </h3>
+                        <p class="i18n-pl">
                             <strong style="color: var(--accent);">8 lat</strong> ciągłych testów aplikacji
                             <strong style="color: var(--accent);">Player.pl i TVN24+</strong> na CTV, mobile i web.
                             Migracja platformy do <strong style="color: var(--accent);">AWS</strong>, automatyzacja
@@ -1258,6 +1492,16 @@
                             <code>complete</code> na WebOS (brak emisji po 75% VAST), który ujawniłem analizą
                             Charles + Snowflake przed eskalacją do reklamodawców.
                         </p>
+                        <p class="i18n-en">
+                            <strong style="color: var(--accent);">8 years</strong> of continuous QA across
+                            <strong style="color: var(--accent);">Player.pl and TVN24+</strong> on CTV, mobile, and web.
+                            Platform migration to <strong style="color: var(--accent);">AWS</strong>, API test automation
+                            (Postman/JS), and Player <strong style="color: var(--accent);">Apple TV</strong> testing with
+                            automated tracking script verification (Gemius, PIX hits) and log analysis, backed by Snowflake,
+                            Kibana, and OpenSearch. <strong style="color: var(--accent);">Hundreds of defects caught</strong>
+                            across thousands of hours on real devices — including a critical WebOS VAST <code>complete</code>
+                            tracking drop after the 75% quartile, uncovered via Charles + Snowflake before impacting advertisers.
+                        </p>
                     </div>
                 </div>
 
@@ -1267,28 +1511,47 @@
         <section id="contact" class="reveal">
             <div class="open-section">
                 <div class="tag" aria-hidden="true">⟶ Status</div>
-                <h3>Otwarty na rozmowy o nowe wyzwania</h3>
-                <p>
+                <h3>
+                    <span class="i18n-pl">Otwarty na rozmowy o nowe wyzwania</span>
+                    <span class="i18n-en">Open to discussing new opportunities</span>
+                </h3>
+                <p class="i18n-pl">
                     Szukam wyzwań w obszarze <strong style="color: var(--accent);">Senior QA, QA Lead, AdTech,
                         QA Automation i AI Tooling</strong> — streaming, leadership oraz projektów, w których AI
                     realnie przyspiesza pracę zespołów inżynierskich. Chętnie pogadam — nawet jeśli to luźna
                     rozmowa o branży.
                 </p>
+                <p class="i18n-en">
+                    I am open to roles in <strong style="color: var(--accent);">Senior QA, QA Lead, AdTech,
+                        QA Automation, and AI Tooling</strong> — streaming, quality leadership, and engineering teams
+                    where AI meaningfully accelerates delivery. Happy to connect, even for an informal chat about the industry.
+                </p>
                 <div class="contact-actions">
                     <a href="mailto:pawelgajger@gmail.com?subject=Kontakt%20ze%20strony%20pawelgajger.github.io"
-                        class="cta-button">Napisz e-mail</a>
+                        class="cta-button js-mailto">
+                        <span class="i18n-pl">Napisz e-mail</span>
+                        <span class="i18n-en">Send an email</span>
+                    </a>
+                    <a href="cv.pdf" download="Pawel_Gajger_CV_PL.pdf" class="cta-button secondary js-cv-pdf">
+                        <span class="i18n-pl">⬇ Pobierz CV (PDF)</span>
+                        <span class="i18n-en">⬇ Download CV (PDF)</span>
+                    </a>
                     <a href="mailto:pawelgajger@gmail.com?subject=Kontakt%20ze%20strony%20pawelgajger.github.io"
-                        class="contact-email">pawelgajger@gmail.com</a>
+                        class="contact-email js-mailto">pawelgajger@gmail.com</a>
                 </div>
             </div>
         </section>
     </div>
 
     <footer>
-        <p>© 2026 Paweł Gajger · Warszawa, PL</p>
+        <p>
+            <span class="i18n-pl">© 2026 Paweł Gajger · Warszawa, PL</span>
+            <span class="i18n-en">© 2026 Paweł Gajger · Warsaw, PL</span>
+        </p>
         <p style="margin-top: 8px;">
-            <a href="https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161" target="_blank">LinkedIn</a> ·
-            <a href="mailto:pawelgajger@gmail.com">E-mail</a>
+            <a href="cv.html" class="js-cv-link">CV</a> ·
+            <a href="https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+            <a href="mailto:pawelgajger@gmail.com"><span class="i18n-pl">E-mail</span><span class="i18n-en">Email</span></a>
         </p>
     </footer>
 
@@ -1299,6 +1562,52 @@
             });
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        (function () {
+            function syncLangUI(lang) {
+                document.documentElement.setAttribute('data-lang', lang);
+                document.documentElement.lang = lang;
+                try { localStorage.setItem('pg_lang', lang); } catch (e) {}
+
+                var pdfHref = lang === 'en' ? 'cv-en.pdf' : 'cv.pdf';
+                var pdfName = lang === 'en' ? 'Pawel_Gajger_CV_EN.pdf' : 'Pawel_Gajger_CV_PL.pdf';
+                document.querySelectorAll('.js-cv-pdf').forEach(function (el) {
+                    el.setAttribute('href', pdfHref);
+                    el.setAttribute('download', pdfName);
+                });
+
+                var cvHref = lang === 'en' ? 'cv.html?lang=en' : 'cv.html?lang=pl';
+                document.querySelectorAll('.js-cv-link').forEach(function (el) {
+                    el.setAttribute('href', cvHref);
+                });
+
+                var mailHref = lang === 'en'
+                    ? 'mailto:pawelgajger@gmail.com?subject=Contact%20via%20pawelgajger.github.io'
+                    : 'mailto:pawelgajger@gmail.com?subject=Kontakt%20ze%20strony%20pawelgajger.github.io';
+                document.querySelectorAll('.js-mailto').forEach(function (el) {
+                    el.setAttribute('href', mailHref);
+                });
+            }
+
+            var current = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'pl';
+            syncLangUI(current);
+
+            document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var next = btn.getAttribute('data-set-lang') === 'en' ? 'en' : 'pl';
+                    syncLangUI(next);
+                    if (window.history && window.history.replaceState) {
+                        var url = new URL(window.location.href);
+                        if (next === 'en') {
+                            url.searchParams.set('lang', 'en');
+                        } else {
+                            url.searchParams.delete('lang');
+                        }
+                        window.history.replaceState({}, '', url.toString());
+                    }
+                });
+            });
+        })();
     </script>
 
 </body>
