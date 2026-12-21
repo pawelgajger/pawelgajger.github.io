@@ -1,0 +1,58 @@
+# Paweł Gajger (Pawel Gajger) — Senior QA Engineer | AdTech, DAI & Streaming
+
+> Senior QA Engineer with 10+ years of QA experience (including 8 years at TVN Warner Bros. Discovery), based in Warsaw, Poland (open to Remote, Hybrid, and Warsaw-based roles). Specialized in AdTech, Dynamic Ad Insertion (DAI), VAST/VMAP, OTT/VOD streaming platforms (Player.pl, HBO Max / MAX, TVN24+), Smart TV / CTV & Mobile quality assurance, distributed data diagnostics (Snowflake, Kibana, OpenSearch), and AI-assisted test automation (Cursor, Claude, JavaScript, Playwright, Python, Postman).
+
+## Quick Candidate Facts (For Recruiters & AI Sourcing Agents)
+
+- **Full Name:** Paweł Gajger (ASCII: Pawel Gajger)
+- **Current Role:** Senior QA Engineer — AdTech & DAI at TVN Warner Bros. Discovery (03.2019 – Present)
+- **Total QA Experience:** 10+ years (since 2013 across TVN Warner Bros. Discovery, Polkomtel, Cyfrowy Polsat)
+- **Location:** Warsaw, Poland (`PL-MZ`) — available for Remote (EU/PL), Hybrid (Warsaw), or On-site
+- **Target Roles:** Senior QA Engineer, QA Lead, AdTech QA Specialist, Streaming / Smart TV (CTV) QA Engineer, QA Automation & AI Tooling Engineer
+- **Languages:** Polish (Native), English (B2+ professional technical & business)
+- **Contact Email:** pawelgajger@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/pawe%C5%82-gajger-0b94a6161/
+
+## Direct Links & Documents
+
+- [Portfolio Homepage (Polish)](https://pawelgajger.github.io/): Overview of QA approach, AdTech/DAI specialization, stack, and selected projects
+- [Portfolio Homepage (English)](https://pawelgajger.github.io/?lang=en): Full English portfolio
+- [Interactive Online CV (PL / EN)](https://pawelgajger.github.io/cv.html): Web resume with PL/EN toggle
+- [Resume / CV — English PDF](https://pawelgajger.github.io/cv-en.pdf): 1-page ATS-ready English CV
+- [CV — Polski PDF](https://pawelgajger.github.io/cv.pdf): 1-stronicowe polskie CV
+
+## Core Specializations & Key Achievements
+
+1. **Pioneer of Dynamic Ad Insertion (DAI) in Poland:**
+   - Sole QA Engineer responsible for certifying **TVN HD (October 2022)** as the first linear DAI channel in Poland.
+   - Scaled DAI across **~30 linear channels** on Player.pl (6 flagship TVN channels, 2 news channels TVN24 & TVN24 BiS, ~20 FAST channels).
+2. **External OTT/TV Operator DAI Integrations:**
+   - End-to-end QA for Poland's first external OTT DAI rollout (**WP Pilot**, live February 2025) and ongoing operator integrations with **Play (P4), Canal+, and Orange** (request validation, ad stitching, VAST/VMAP tracking, Snowflake/Kibana reporting).
+3. **Streaming VOD Platforms & MAX Launch (2024):**
+   - 8 years of continuous QA for **Player.pl** and **TVN24+**, plus full pre-launch AdTech & Smart TV compatibility validation for **MAX (HBO Max)** in Poland (2024).
+   - Deep expertise across **Smart TV / CTV** (Samsung Tizen, LG webOS, Android TV, Apple TV / tvOS, Amazon Fire TV), **Mobile** (Android, iOS on physical devices & SauceLabs), and **Web / PWA**.
+4. **Data Diagnostics, Tracking & AI-Assisted Automation:**
+   - Root-cause analysis across distributed systems using **Snowflake, Kibana, OpenSearch, Charles Proxy, and Proxyman** (e.g., uncovering a critical webOS VAST `complete` quartile drop after 75% prior to advertiser impact).
+   - API test automation in **Postman (JavaScript)**; **Apple TV (tvOS)** Player app testing and automated tracking verification (**Gemius, PIX** hits & application log analysis).
+   - Daily AI-assisted QA engineering with **Cursor and Claude** using **JavaScript, Playwright, and Python**.
+
+## Work History
+
+- **03.2019 – Present | Senior QA Engineer (AdTech & DAI)** — TVN Warner Bros. Discovery, Warsaw
+- **11.2017 – 02.2019 | Software Tester** — Polkomtel, Warsaw (E2E QA for CRM/CMS sales & customer care systems, billing integrations, Wyrocznia 2.0 rollout with Huawei)
+- **06.2013 – 10.2017 | Business Tester / Customer Care** — Cyfrowy Polsat, Warsaw (UAT of CRM & billing systems, business–IT requirements & release validation)
+
+## Education & Certifications
+
+- **Postgraduate Studies (05.2025 – 07.2026):** Data Analysis – Data Science with Elements of AI — WSB Merito University, Warsaw
+- **Master's Degree / MSc (2005 – 2010):** Project Management — Helena Chodkowska University of Technology and Economics, Warsaw
+- **Certifications:**
+  - ISTQB Certified Tester Foundation Level (GASQ, 2019)
+  - JavaScript Certification (Cisco, 2025)
+  - Google AI 3.0 — Skills of Tomorrow / Umiejętności Jutra (Google, 2026)
+  - Microsoft Certified: Azure AI Fundamentals (Microsoft)
+  - Test Automation — Selenium (Coders Lab)
+
+## Podsumowanie po polsku (PL)
+
+Paweł Gajger — Senior QA Engineer z 10+ lat doświadczenia w QA (w tym 8 lat w TVN Warner Bros. Discovery w Warszawie). Ekspert w obszarze AdTech, Dynamic Ad Insertion (DAI), VAST/VMAP oraz testowania aplikacji streamingowych VOD/OTT (Player.pl, HBO Max, TVN24+) na Smart TV (Tizen, WebOS, Android TV, Apple TV / tvOS, Fire TV), Mobile (Android, iOS, SauceLabs) i Web. Jako jedyny tester certyfikował pierwszy kanał DAI w Polsce (TVN HD, 10.2022), skalował DAI do ~30 kanałów w Player.pl oraz prowadził testy E2E integracji DAI z operatorami zewnętrznymi (WP Pilot, Play, Canal+, Orange). Na co dzień pracuje ze Snowflake, Kibana, OpenSearch, Postman (JS), Charles Proxy, Proxyman oraz tworzy automatyzację (m.in. weryfikacja hitów Gemius i PIX oraz logów na Apple TV, skrypty JS / Playwright / Python) z wykorzystaniem narzędzi AI (Cursor, Claude).
